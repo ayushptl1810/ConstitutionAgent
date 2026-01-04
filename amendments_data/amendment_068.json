@@ -1,0 +1,18 @@
+{
+    "amendment_number": 68,
+    "commit_hash": "e7274a13dfc663fa5c128d6daebc8b689ec89eb9",
+    "date": "1991-03-12",
+    "title": "Amendment 68 2091-03-12",
+    "description": "Objectives\n\nArticle 356 amended to permit President's rule up to five years in the state of Punjab.\n\nAmendments\n\nAmend article 356.[73]\n\nCloses #72",
+    "changes": [
+        {
+            "file": "PART18.txt",
+            "added": [
+                "reference to five years."
+            ],
+            "removed": [
+                "reference to four years."
+            ]
+        }
+    ]
+}

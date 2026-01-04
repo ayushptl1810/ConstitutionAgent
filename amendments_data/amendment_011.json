@@ -1,0 +1,24 @@
+{
+    "amendment_number": 11,
+    "commit_hash": "c789fd76be7b50d2d248ea84bed860f822924436",
+    "date": "1961-12-19",
+    "title": "Amendment 11 2061-12-19",
+    "description": "Objectives\n\nElection of Vice President by Electoral College consisting of members of both Houses of Parliament, instead of election by a Joint Sitting of Parliament. Indemnify the President and Vice President Election procedure from challenge on grounds of existence of any vacancies in the electoral college.\n\nAmendments\n\nAmend articles 66 and 71.[15]\n\nCloses #15",
+    "changes": [
+        {
+            "file": "PART05.txt",
+            "added": [
+                "elected by the members of an electoral college consisting of the members of",
+                "both Houses of Parliament in accordance with the system of proportional",
+                "(4) The election of a person as President or Vice-President shall not",
+                "be  called  in question on the ground of the existence of any  vacancy",
+                "for  whatever  reason  among  the members  of  the   electoral  college",
+                "electing him."
+            ],
+            "removed": [
+                "elected by the members of both  Houses   of  Parliament",
+                "assembled  at  a  joint meeting in accordance with the system of proportional"
+            ]
+        }
+    ]
+}

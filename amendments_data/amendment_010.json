@@ -1,0 +1,29 @@
+{
+    "amendment_number": 10,
+    "commit_hash": "d111dd2055d27e22d29ad9f9b3c4594f2fe13e0d",
+    "date": "1961-08-11",
+    "title": "Amendment 10 2061-08-11",
+    "description": "Objectives\n\nIncorporation of Dadra and Nagar Haveli as a Union Territory, consequent to acquisition from Portugal.\n\nAmendments\n\nAmend article 240.\nAmend schedule 1.[14]\n\nCloses #14",
+    "changes": [
+        {
+            "file": "PART08.txt",
+            "added": [
+                "(c) Dadra and Nagar Haveli;",
+                ""
+            ],
+            "removed": []
+        },
+        {
+            "file": "SCHEDULE01.txt",
+            "added": [
+                "7. Dadra and",
+                "Nagar Haveli",
+                "",
+                "The territory which immediately before the",
+                "eleventh day of August, 1961 was comprised in",
+                "Free Dadra and Nagar Haveli."
+            ],
+            "removed": []
+        }
+    ]
+}

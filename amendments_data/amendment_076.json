@@ -1,0 +1,19 @@
+{
+    "amendment_number": 76,
+    "commit_hash": "d539955621aed57ca40d817e71749f82b73b7afb",
+    "date": "1994-08-31",
+    "title": "Amendment 76 2094-08-31",
+    "description": "Objectives\n\nEnable continuance of 69% reservation in Tamil Nadu by including the relevant Tamil Nadu Act under 9th Schedule of the constitution.\n\nAmendments\n\nAmend schedule 9.[81]\n\nCloses #80",
+    "changes": [
+        {
+            "file": "SCHEDULE09.txt",
+            "added": [
+                "257A. The Tamil Nadu Backward Classes, Scheduled Castes and",
+                "Scheduled Tribes (Reservation of Seats in Educational Institutions and of",
+                "appointments or posts in the Services under the State) Act, 1993 (Tamil Nadu",
+                "Act 45 of 1994).]"
+            ],
+            "removed": []
+        }
+    ]
+}

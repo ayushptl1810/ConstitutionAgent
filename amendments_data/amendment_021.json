@@ -1,0 +1,23 @@
+{
+    "amendment_number": 21,
+    "commit_hash": "20750827131ae642f5f68323e3d81761e784e5de",
+    "date": "1967-04-10",
+    "title": "Amendment 21 2067-04-10",
+    "description": "Objectives\n\nInclude Sindhi as an official language.\n\nAmendments\n\nAmend schedule 8.[25]\n\nCloses #25",
+    "changes": [
+        {
+            "file": "SCHEDULE08.txt",
+            "added": [
+                "12. Sindhi.",
+                "13. Tamil.",
+                "14. Telugu.",
+                "15. Urdu"
+            ],
+            "removed": [
+                "12. Tamil.",
+                "13. Telugu.",
+                "14. Urdu"
+            ]
+        }
+    ]
+}

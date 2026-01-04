@@ -1,0 +1,18 @@
+{
+    "amendment_number": 45,
+    "commit_hash": "267942cab21f1d77ec0483baea90b5e2d4475614",
+    "date": "1980-01-25",
+    "title": "Amendment 45 2080-01-25",
+    "description": "Objectives\n\nExtend reservation for SCs and STs and nomination of Anglo Indian members in Parliament and State Assemblies for another ten years i.e. up to 1990.\n\nAmendments\n\nAmend article 334.[50]\n\nCloses #49",
+    "changes": [
+        {
+            "file": "PART16.txt",
+            "added": [
+                "forty years.—Notwithstanding anything in the foregoing provisions of this"
+            ],
+            "removed": [
+                "thirty years.—Notwithstanding anything in the foregoing provisions of this"
+            ]
+        }
+    ]
+}

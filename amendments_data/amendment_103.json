@@ -1,0 +1,39 @@
+{
+    "amendment_number": 103,
+    "commit_hash": "8b957b113bcc75915a3fbb4214a24df8767413ce",
+    "date": "2021-01-12",
+    "title": "Amendment 103 2119-01-12",
+    "description": "Objectives\n\nA maximum of 10% Reservation for Economically Weaker Sections (EWSs) of citizens of classes other than the classes mentioned in clauses (4) and (5) of Article 15, i.e. Classes other than socially and educationally backward classes of citizens or the Scheduled Castes and the Scheduled Tribes. Inserted Clause [6] under Article 15 as well as Inserted Clause [6] under Article 16.\n\nAmendments\n\nAmendment to Article 15, added Clause [6],Amendment to Article 16, added Clause [6].[111]\n\nCloses #107",
+    "changes": [
+        {
+            "file": "PART03.txt",
+            "added": [
+                "",
+                "(6) Nothing in this article or sub-clause (g) of clause (1) of article 19 or clause (2)",
+                "of article 29 shall prevent the State from making,—",
+                "(a) any special provision for the advancement of any economically weaker",
+                "sections of citizens other than the classes mentioned in clauses (4) and (5); and",
+                "(b) any special provision for the advancement of any economically weaker",
+                "sections of citizens other than the classes mentioned in clauses (4) and (5) in so",
+                "far as such special provisions relate to their admission to educational institutions",
+                "including private educational institutions, whether aided or unaided by the",
+                "State, other than the minority educational institutions referred to in clause (1) of",
+                "article 30, which in the case of reservation would be in addition to the existing",
+                "reservations and subject to a maximum of ten per cent. of the total seats in each",
+                "category.",
+                "Explanation.—For the purposes of this article and article 16, \"economically",
+                "weaker sections\" shall be such as may be notified by the State from time to time",
+                "on the basis of family income and other indicators of economic disadvantage.",
+                "",
+                "",
+                "(6) Nothing in this article shall prevent the State from making any provision",
+                "for the reservation of appointments or posts in favour of any economically weaker",
+                "sections of citizens other than the classes mentioned in clause (4), in addition to the",
+                "existing reservation and subject to a maximum of ten per cent. of the posts in each",
+                "category",
+                ""
+            ],
+            "removed": []
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "amendment_number": 90,
+    "commit_hash": "18ad744f58586834195edd29bab89eb7baaa3442",
+    "date": "2009-09-28",
+    "title": "Amendment 90 2103-09-28",
+    "description": "Objectives\n\nReservation in Assam Assembly relating to Bodoland Territory Area.\n\nAmendments\n\nAmend article 332.[95]\n\nCloses #94",
+    "changes": [
+        {
+            "file": "PART16.txt",
+            "added": [
+                "Provided that for elections to the Legislative Assembly of the State of",
+                "Assam, the representation of the Scheduled Tribes and non-Scheduled Tribes in",
+                "the constituencies included in the Bodoland Territorial Areas District, so",
+                "notified, and existing prior to the constitution of Bodoland Territorial Areas",
+                "District, shall be maintained."
+            ],
+            "removed": [
+                ""
+            ]
+        }
+    ]
+}

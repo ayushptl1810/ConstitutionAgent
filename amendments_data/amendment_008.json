@@ -1,0 +1,18 @@
+{
+    "amendment_number": 8,
+    "commit_hash": "eeec4295fc4b2bcf6fbeaaa99de7619c34f5a477",
+    "date": "1960-01-05",
+    "title": "Amendment 8 2060-01-05",
+    "description": "Objectives\n\nExtended the period of reservation of seats for the Scheduled Castes and Scheduled Tribes and Anglo-Indians in the Lok Sabha and the State Legislative Assemblies till 1970.\n\nAmendments\n\nAmend article 334.[12]\n\nCloses #12",
+    "changes": [
+        {
+            "file": "PART16.txt",
+            "added": [
+                "twenty years.—Notwithstanding anything in the foregoing provisions of this"
+            ],
+            "removed": [
+                "ten years.—Notwithstanding anything in the foregoing provisions of this"
+            ]
+        }
+    ]
+}

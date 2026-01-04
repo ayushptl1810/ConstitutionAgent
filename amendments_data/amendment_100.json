@@ -1,0 +1,48 @@
+{
+    "amendment_number": 100,
+    "commit_hash": "d3e2ae2d033125f88432012e069f80836a80a1fa",
+    "date": "2021-01-08",
+    "title": "Amendment 100 2115-08-01",
+    "description": "Objectives\n\nExchange of certain enclave territories with Bangladesh and conferment of citizenship rights to residents of enclaves consequent to signing of Land Boundary Agreement (LBA) Treaty between India and Bangladesh.\n\nAmendments\n\nAmendment of First Schedule to Constitution[108]\n\nCloses #104",
+    "changes": [
+        {
+            "file": "SCHEDULE01.txt",
+            "added": [
+                "North-Eastern Areas (Reorganisation) Act, 1971",
+                "and the territories referred to in Part I of the Second",
+                "Schedule to the Constitution (One Hundredth Amendment) Act, 2015,",
+                "notwithstanding anything contained in clause (a) of section 3 of the Constitution",
+                "(Ninth Amendment) Act, 1960, so far as it relates to the territories referred to in",
+                "Part I of the Second Schedule to the Constitution (One Hundredth Amendment)",
+                "Act, 2015.",
+                "",
+                "Territories) Act, 1956",
+                "and also the territories referred to in Part III of the First",
+                "Schedule but excluding the territories referred to in Part III of the Second Schedule to",
+                "the Constitution (One Hundredth Amendment) Act, 2015, notwithstanding anything",
+                "contained in clause (c) of section 3 of the Constitution (Ninth Amendment) Act, 1960,",
+                "so far as it relates to the territories referred to in Part III of the First Schedule and the",
+                "territories referred to in Part III of the Second Schedule to the Constitution (One",
+                "Hundredth Amendment) Act, 2015",
+                "",
+                "Province under the name of Tripura",
+                "and the territories referred to in Part II of the First Schedule to the",
+                "Constitution (One Hundredth Amendment) Act, 2015, notwithstanding anything",
+                "contained in clause (d) of section 3 of the Constitution (Ninth Amendment) Act, 1960,",
+                "so far as it relates to the territories referred to in Part II of the First Schedule to the",
+                "Constitution (One Hundredth Amendment) Act, 2015",
+                "",
+                "North-Eastern Areas (Reorganisation) Act, 1971",
+                "and the territories referred to in Part I of the First Schedule",
+                "but excluding the territories referred to in Part II of the Second Schedule to the",
+                "Constitution (One Hundredth Amendment) Act, 2015"
+            ],
+            "removed": [
+                "North-Eastern Areas (Reorganisation) Act, 1971.",
+                "Territories) Act, 1956.",
+                "Province under the name of Tripura.",
+                "North-Eastern Areas (Reorganisation) Act, 1971."
+            ]
+        }
+    ]
+}

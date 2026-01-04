@@ -1,0 +1,18 @@
+{
+    "amendment_number": 85,
+    "commit_hash": "3564f83bbe464db17603ba0ce9019ea34e849d17",
+    "date": "2021-01-04",
+    "title": "Amendment 85 2102-01-04",
+    "description": "Objectives\n\nA technical amendment to protect Consequential seniority in case of promotions of SCs and STs Employees.\n\nAmendments\n\nAmend article 16.[90]\n\nCloses #89",
+    "changes": [
+        {
+            "file": "PART03.txt",
+            "added": [
+                "provision for reservation in matters of promotion, with consequential seniority,"
+            ],
+            "removed": [
+                "provision for reservation in matters of promotion"
+            ]
+        }
+    ]
+}

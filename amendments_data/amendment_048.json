@@ -1,0 +1,20 @@
+{
+    "amendment_number": 48,
+    "commit_hash": "7b5d99c41576fda5000958a798e6331e32d23c20",
+    "date": "1984-08-26",
+    "title": "Amendment 48 2084-08-26",
+    "description": "Objectives\n\nArticle 356 amended to permit President's rule up to two years in the state of Punjab.\n\nAmendments\n\nAmend article 356.[53]\n\nCloses #52",
+    "changes": [
+        {
+            "file": "PART18.txt",
+            "added": [
+                "Provided that in the case of the Proclamation issued under clause (1)",
+                "on  the 6th day of October, 1983 with respect to the State of  Punjab,",
+                "the  reference in this clause to \"any period beyond the expiration  of",
+                "one  year\" shall be construed as a reference to \"any period beyond the",
+                "expiration of two years\".'."
+            ],
+            "removed": []
+        }
+    ]
+}

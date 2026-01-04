@@ -1,0 +1,64 @@
+{
+    "amendment_number": 88,
+    "commit_hash": "0ba016c27568aeffe8251408492ad081a57a5d98",
+    "date": "2021-01-15",
+    "title": "Amendment 88 2104-01-15",
+    "description": "Objectives\n\nTo extend statutory cover for levy and utilisation of Service Tax.\n\nAmendments\n\nAmend article 270.\nInsert article 268A.\nAmend schedule 7.[93]\n\nCloses #92",
+    "changes": [
+        {
+            "file": "PART12.txt",
+            "added": [
+                "",
+                "",
+                "\"268A. Service tax levied by Union and collected and appropriated by the Union a",
+                "nd the",
+                "States.-(1) Taxes on services shall be levied by the Government of India and suc",
+                "h tax",
+                "shall be collected and appropriated by the Government of India and the States in",
+                "the",
+                "manner provided in clause (2).",
+                "",
+                "(2) The proceeds in any financial year of any such tax levied in accordance with",
+                "the",
+                "provisions of clause (1) shall be-",
+                "",
+                "(a) collected by the Government of India and the States;",
+                "",
+                "(b) appropriated by the Government of India and the States,",
+                "",
+                "in accordance with such principles of collection and appropriation as may be for",
+                "mulated",
+                "by Parliament by law.\".",
+                "",
+                "",
+                "",
+                "and taxes referred to in articles 268, 268A and 269, respectively, surcharge on",
+                "taxes"
+            ],
+            "removed": [
+                "and taxes referred to in articles 268 and 269, respectively, surcharge on taxes"
+            ]
+        },
+        {
+            "file": "SCHEDULE07.txt",
+            "added": [
+                "92C. Taxes on services.",
+                ""
+            ],
+            "removed": [
+                ""
+            ]
+        },
+        {
+            "file": "SCHEDULE09.txt",
+            "added": [
+                ""
+            ],
+            "removed": [
+                "*",
+                "",
+                ""
+            ]
+        }
+    ]
+}

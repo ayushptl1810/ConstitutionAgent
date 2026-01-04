@@ -1,0 +1,23 @@
+{
+    "amendment_number": 82,
+    "commit_hash": "5257ae06cc34766402e4ce454a45757935b5d92d",
+    "date": "2009-08-09",
+    "title": "Amendment 82 2100-09-08",
+    "description": "Objectives\n\nPermit relaxation of qualifying marks and other criteria in reservation in promotion for SCs and STs candidates.\n\nAmendments\n\nAmend article 335.[87]\n\nCloses #86",
+    "changes": [
+        {
+            "file": "PART16.txt",
+            "added": [
+                "Provided that nothing in this article shall prevent in making of any provision",
+                "in favour of the members of the Scheduled Castes and the Scheduled Tribes for",
+                "relaxation in qualifying marks in any examination or lowering the standards of",
+                "evaluation, for reservation in matters or promotion to any class or classes of s",
+                "ervices",
+                "or posts in connection with the affairs of the Union or of a State."
+            ],
+            "removed": [
+                ""
+            ]
+        }
+    ]
+}

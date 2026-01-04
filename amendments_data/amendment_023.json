@@ -1,0 +1,30 @@
+{
+    "amendment_number": 23,
+    "commit_hash": "f709306c9b224e7944530833c82e9be523bbac55",
+    "date": "1970-01-23",
+    "title": "Amendment 23 2070-01-23",
+    "description": "Objectives\n\nDiscontinued reservation of seats for the Scheduled Tribes in Nagaland, both in the Lok Sabha and the State Legislative Assembly and stipulated that not more than one Anglo-Indian could be nominated by the Governor to any State Legislative Assembly. Extend reservation for SCs and STs and Anglo Indian members in the Lok Sabha and State Assemblies for another ten years, i.e. up to 1980.\n\nAmendments\n\nAmend articles 330, 332, 333 and 334.[27]\n\nCloses #27",
+    "changes": [
+        {
+            "file": "PART16.txt",
+            "added": [
+                "(b) the Scheduled Tribes except the Scheduled Tribesin the tribal areas of Assam",
+                "and in Nagaland, and\";",
+                "in the tribal areas of Assam and in Nagaland, in the Legislative Assembly of eve",
+                "ry State.",
+                "not adequately represented therein, nominate one member of that community to",
+                "the Assembly.",
+                "thirty years.—Notwithstanding anything in the foregoing provisions of this"
+            ],
+            "removed": [
+                "(b) the Scheduled Tribes except the Scheduled Tribes in the tribal areas of Assa",
+                "m, and\";",
+                "in the tribal areas of Assam, in the Legislative Assembly of every State.",
+                "not adequately represented therein, nominate such number of members of that comm",
+                "unity to",
+                "the Assembly as he considers appropriate.",
+                "twenty years.—Notwithstanding anything in the foregoing provisions of this"
+            ]
+        }
+    ]
+}

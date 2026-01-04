@@ -1,0 +1,20 @@
+{
+    "amendment_number": 95,
+    "commit_hash": "e8261b2396fc00835620b33168285e3926744ea6",
+    "date": "2021-01-25",
+    "title": "Amendment 95 2110-01-25",
+    "description": "Objectives\n\nTo extend the reservation of seats for SCs and STs and Anglo-Indian in the Lok Sabha and states assemblies from Sixty years to Seventy years.\n\nAmendments\n\nAmend article 334.[100]\n\nCloses #99",
+    "changes": [
+        {
+            "file": "PART16.txt",
+            "added": [
+                "seventy years.—Notwithstanding anything in the foregoing provisions of this",
+                ""
+            ],
+            "removed": [
+                "sixty years.—Notwithstanding anything in the foregoing provisions of this",
+                ""
+            ]
+        }
+    ]
+}

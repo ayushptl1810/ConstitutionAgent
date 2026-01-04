@@ -1,0 +1,153 @@
+{
+    "amendment_number": 15,
+    "commit_hash": "697dbacdfecc42e50b3904e73bc4d7657304f7bd",
+    "date": "1963-10-05",
+    "title": "Amendment 15 2063-10-05",
+    "description": "Objectives\n\nRaise retirement age of High Court judges from 60 to 62 and other minor amendments for rationalising interpretation of rules regarding judges etc.\n\nAmendments\n\nAmend articles 124, 128, 217, 222, 224, 226, 297, 311 and 316.\nInsert article 224A.\nAmend schedule 7.[19]\n\nCloses #19",
+    "changes": [
+        {
+            "file": "PART05.txt",
+            "added": [
+                "(2A) The age of a Judge of the Supreme Court shall be determined by",
+                "such authority and in such manner as Parliament may by law provide.",
+                "or who has held the office of a Judge of a High Court and is duly qualified for",
+                "appointment as a Judge of the Supreme Court to sit and act as a Judge of the"
+            ],
+            "removed": [
+                "",
+                "to sit and act as a Judge of the"
+            ]
+        },
+        {
+            "file": "PART06.txt",
+            "added": [
+                "and in any other case, until he attains the age of sixty-two years:",
+                "(3) If any question arises as to the age of a Judge of a High Court, the",
+                "question shall be decided by the President after consultation with the Chief",
+                "Justice of India and the decision of the President shall be final.",
+                "(2) When a Judge has been or is so transferred, he shall, during the",
+                "period he serves, after the commencement of the Constitution (Fifteenth",
+                "Amendment) Act, 1963, as a Judge of the other High Court, be entitled to",
+                "receive in addition to his salary such compensatory allowance as may be",
+                "determined by Parliament by law and, until so determined, such compensatory",
+                "allowance as the President may by order fix.",
+                "Court shall hold office after attaining the age of sixty-two years.",
+                "224A. Appointment of retired Judges at sittings of High Courts.—",
+                "Notwithstanding anything in this Chapter, the Chief Justice of a High Court for",
+                "any State may at any time, with the previous consent of the President, request",
+                "any person who has held the office of a Judge of that Court or of any other",
+                "High Court to sit and act as a Judge of the High Court for that State, and every",
+                "such person so requested shall, while so sitting and acting, be entitled to such",
+                "allowances as the President may by order determine and have all the",
+                "jurisdiction, powers and privileges of, but shall not otherwise be deemed to be,",
+                "a Judge of that High Court:",
+                "Provided that nothing in this article shall be deemed to require any such",
+                "person as aforesaid to sit and act as a Judge of that High Court unless he",
+                "consents so to do.",
+                "(1A) The power conferred by clause (1) to issue directions, orders or",
+                "writs  to any Government, authority or person may also be exercised by",
+                "any  High Court exercising jurisdiction in relation to the territories",
+                "within  which  the cause of action, wholly or in part, arises for  the",
+                "exercise  of  such  power,  notwithstanding  that  the   seat  of  such",
+                "Government  or authority or the residence of such person is not within",
+                "those territories.",
+                "(2) The power conferred on a High Court by clause (1) or clause (1A)"
+            ],
+            "removed": [
+                "and in any other case, until he attains the age of sixty years:",
+                "",
+                "",
+                "Court shall hold office after attaining the age of sixty years.",
+                "",
+                "",
+                "(2) The power conferred on a High Court by clause (1)"
+            ]
+        },
+        {
+            "file": "PART12.txt",
+            "added": [
+                "waters or the continental shelf of India shall vest in the Union"
+            ],
+            "removed": [
+                "waters of India shall vest in the Union"
+            ]
+        },
+        {
+            "file": "PART14.txt",
+            "added": [
+                "(2) No such person as aforesaid shall be dismissed or removed or",
+                "reduced in rank except after an inquiry in which he has been informed of the",
+                "charges against him and given a reasonable opportunity of being heard in",
+                "respect of those charges and where it is proposed, after such",
+                "inquiry,  to impose on him any such penalty, until he has been given a",
+                "reasonable  opportunity  of  making   representation  on   the  penalty",
+                "proposes,  but  only on the basis of the evidence adduced during  such",
+                "inquiry:",
+                "Provided that this clause shall not apply---",
+                "(a) where a person is dismissed or removed or reduced in rank on",
+                "the ground of conduct which has led to his conviction on a criminal",
+                "charge; or",
+                "(b) where the authority empowered to dismiss or remove a person",
+                "or to reduce him in rank is satisfied that for some reason, to be recorded",
+                "by that authority in writing, it is not reasonably practicable to hold such",
+                "inquiry; or",
+                "(c) where the President or the Governor, as the case may be, is",
+                "satisfied that in the interest of the security of the State it is not expedient",
+                "to hold such inquiry.",
+                "(3) If, in respect of any such person as aforesaid, a question arises",
+                "whether it is reasonably practicable to hold such inquiry as is referred to in",
+                "clause (2), the decision thereon of the authority empowered to dismiss or",
+                "remove such person or to reduce him in rank shall be final.",
+                "(1A) If the office of the Chairman of the Commission becomes vacant or",
+                "if any such Chairman is by reason of absence or for any other reason unable to",
+                "perform the duties of his office, those duties shall, until some person appointe",
+                "d",
+                "under clause (1) to the vacant office has entered on the duties thereof or, as t",
+                "he",
+                "case may be, until the Chairman has resumed his duties, be performed by such",
+                "one of the other members of the Commission as the President, in the case of",
+                "the Union Commission or a Joint Commission, and the Governor of the State",
+                "in the case of a State Commission, may appoint for the purpose."
+            ],
+            "removed": [
+                "",
+                "(2) No such person as aforesaid shall be dismissed or",
+                "removed or reduced in rank until he has been given a reason-",
+                "able opportunity of showing cause against the action proposed",
+                "to be taken in regard to him :-",
+                "Provided that this clause shall not apply",
+                "(a) where a person is dismissed or removed or re",
+                "duced in rank on the ground of conduct which",
+                "has led to his conviction on a criminal charge ;",
+                "(b) where an authority empowered to dismiss or",
+                "remove a person or to reduce him in rank is",
+                "satisfied that for some reason, to be recorded",
+                "by that authority in writing, it is not reason-",
+                "ably practicable to give to that person an",
+                "opportunity of showing cause ; or",
+                "(c) where the President or Governor or Rajpra*",
+                "mukh, as the case may be, is satisfied that in",
+                "the interest of the security of the State it is",
+                "not expedient to give to that person such an",
+                "opportunity.",
+                "",
+                "(3) If any question arises whether it is reasonably",
+                "practicable to give to any person an opportunity of showing",
+                "cause under clause (2), the decision thereon of the authority",
+                "empowered to dismiss or remove such person or to reduce",
+                "him in rank, as the case may be, shall be final.",
+                "",
+                ""
+            ]
+        },
+        {
+            "file": "SCHEDULE07.txt",
+            "added": [
+                "78. Constitution and organisation (including vacations) of the High Courts"
+            ],
+            "removed": [
+                "78. Constitution and organisation of the High Courts"
+            ]
+        }
+    ]
+}

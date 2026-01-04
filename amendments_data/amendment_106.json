@@ -1,0 +1,33 @@
+{
+  "amendment_number": 106,
+  "date": "2023-09-28",
+  "title": "Amendment 106",
+  "description": "To provide for one-third reservation to women in the House of the People, the Legislative Assembly of every State and the Legislative Assembly of the National Capital Territory of Delhi.",
+  "changes": [
+    {
+      "file": "PART08.txt",
+      "added": [
+        "(b) the seats in the Legislative Assembly shall be filled by persons chosen by direct election from territorial constituencies in the National Capital Territory."
+      ],
+      "removed": [
+        "(b) the seats in the Legislative Assembly shall be filled by persons chosen by direct election from territorial constituencies in the National Capital Territory."
+      ]
+    },
+    {
+      "file": "PART16.txt",
+      "added": [
+        "330A. Reservation of seats for women in the House of the People.—(1) Seats shall be reserved for women in the House of the People.",
+        "(2) As nearly as may be, one-third of the total number of seats reserved under clause (2) of article 330 shall be reserved for women belonging to the Scheduled Castes or the Scheduled Tribes.",
+        "(3) As nearly as may be, one-third (including the number of seats reserved for women belonging to the Scheduled Castes and the Scheduled Tribes) of the total number of seats to be filled by direct election to the House of the People shall be reserved for women.",
+        "332A. Reservation of seats for women in the Legislative Assemblies of the States.—(1) Seats shall be reserved for women in the Legislative Assembly of every State.",
+        "(2) As nearly as may be, one-third of the total number of seats reserved under clause (3) of article 332 shall be reserved for women belonging to the Scheduled Castes or the Scheduled Tribes.",
+        "(3) As nearly as may be, one-third (including the number of seats reserved for women belonging to the Scheduled Castes and the Scheduled Tribes) of the total number of seats to be filled by direct election in the Legislative Assembly of every State shall be reserved for women.",
+        "334A. Reservation of seats for women to take effect.—(1) Notwithstanding anything in the foregoing provision of this Part or Part VIII, the provisions of the Constitution relating to the reservation of seats for women in the House of the People, the Legislative Assembly of a State and the Legislative Assembly of the National Capital Territory of Delhi shall come into effect after an exercise of delimitation is undertaken for this purpose after the relevant figures for the first census taken after the commencement of the Constitution (One Hundred and Sixth Amendment) Act, 2023 have been published and shall cease to have effect on the expiration of a period of fifteen years from such commencement.",
+        "(2) Subject to the provisions of articles 239AA, 330A and 332A, seats reserved for women in the House of the People, the Legislative Assembly of a State and the Legislative Assembly of the National Capital Territory of Delhi shall continue till such date as the Parliament may by law determine.",
+        "(3) Rotation of seats reserved for women in the House of the People, the Legislative Assembly of a State and the Legislative Assembly of the National Capital Territory of Delhi shall take effect after each subsequent exercise of delimitation as the Parliament may by law determine.",
+        "(4) Nothing in this article shall affect any representation in the House of the People, the Legislative Assembly of a State or the Legislative Assembly of the National Capital Territory of Delhi until the dissolution of the then existing House of the People, Legislative Assembly of a State or the Legislative Assembly of the National Capital Territory of Delhi."
+      ],
+      "removed": []
+    }
+  ]
+}

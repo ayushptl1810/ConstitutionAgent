@@ -1,0 +1,18 @@
+{
+    "amendment_number": 62,
+    "commit_hash": "b6324f25d628fd7274df805c4e2c1798705366cc",
+    "date": "1989-12-20",
+    "title": "Amendment 62 2089-12-20",
+    "description": "Objectives\n\nExtend reservation for SCs and STs and nomination of Anglo Indian members in Parliament and State Assemblies for another ten years i.e. up to 2000.\n\nAmendments\n\nAmend article 334.[67]\n\nCloses #66",
+    "changes": [
+        {
+            "file": "PART16.txt",
+            "added": [
+                "fifty years.—Notwithstanding anything in the foregoing provisions of this"
+            ],
+            "removed": [
+                "forty years.—Notwithstanding anything in the foregoing provisions of this"
+            ]
+        }
+    ]
+}

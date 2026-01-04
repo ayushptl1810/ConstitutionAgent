@@ -1,0 +1,18 @@
+{
+    "amendment_number": 67,
+    "commit_hash": "ab67f4ff27fa6b4671864e53179487cfa7307d8c",
+    "date": "1990-10-04",
+    "title": "Amendment 67 2090-10-04",
+    "description": "Objectives\n\nArticle 356 amended to permit President's rule up to four years in the state of Punjab.\n\nAmendments\n\nAmend article 356.[72]\n\nCloses #71",
+    "changes": [
+        {
+            "file": "PART18.txt",
+            "added": [
+                "reference to four years."
+            ],
+            "removed": [
+                "reference to three years and six months years."
+            ]
+        }
+    ]
+}

@@ -1,0 +1,135 @@
+{
+    "amendment_number": 16,
+    "commit_hash": "023a0b253d6ae314ae05791e9649204414f124a2",
+    "date": "1963-10-05",
+    "title": "Amendment 16 2063-10-05",
+    "description": "Objectives\n\nMake it obligatory for seekers of public office to swear their allegiance to the Indian Republic and prescribe the various obligatory templates.\n\nAmendments\n\nAmend articles 19, 84 and 173.\nAmend schedule 3.[20]\n\nCloses #20",
+    "changes": [
+        {
+            "file": "PART03.txt",
+            "added": [
+                "said sub-clause in the interests of the sovereignty and integrity of India, the",
+                "any law imposing, in the interests of the sovereignty and integrity of India or",
+                "any law imposing, in the interests of the sovereignty and integrity of India or",
+                "public order or morality, reasonable restrictions on the exercise of the right"
+            ],
+            "removed": [
+                "said sub-clause in the interests of the",
+                "any law imposing, in the interests of",
+                "any law imposing, in the interests of public order or morality,",
+                "reasonable restrictions on the exercise of the right"
+            ]
+        },
+        {
+            "file": "PART05.txt",
+            "added": [
+                "(a) is a citizen of India, and makes and subscribes before some",
+                "person authorised in that behalf by the Election Commission an oath or",
+                "affirmation according to the form set out for the purpose in the Third",
+                "Schedule;"
+            ],
+            "removed": [
+                "(a) is a citizen of India;"
+            ]
+        },
+        {
+            "file": "PART06.txt",
+            "added": [
+                "(a) is a citizen of India, and makes and subscribes before some",
+                "person authorised in that behalf by the Election Commission an oath or",
+                "affirmation according to the form set out for the purpose in the Third",
+                "Schedule;"
+            ],
+            "removed": [
+                "(a) is a citizen of India;"
+            ]
+        },
+        {
+            "file": "SCHEDULE03.txt",
+            "added": [
+                "and allegiance to the Constitution of India as by law established, that I",
+                "will uphold the sovereignty and integrity of India, that I will faithfully",
+                "A",
+                "Form of oath or affirmation to be made by a candidate for election to",
+                "Parliament:—",
+                "“I, A.B., having been nominated as a candidate to fill a seat in the",
+                "Council of States (or the House of the People) do swear in the name of God",
+                "solemnly affirm",
+                "that I will bear true faith and allegiance to the Constitution of India as",
+                "by law established and that I will uphold the sovereignty and integrity of",
+                "India.”",
+                "",
+                "______________________________________________",
+                " See also arts. 84 (a) and 173 (a).",
+                "",
+                "229",
+                "",
+                "230",
+                "",
+                "THE CONSTITUTION OF INDIA",
+                "B",
+                "Form of oath or affirmation to be made by a member of Parliament:—",
+                "“I, A.B., having been elected (or nominated) a member of the",
+                "Council of States (or the House of the People) do swear in the name of God",
+                "solemnly affirm",
+                "that I will bear true faith and allegiance to the Constitution of India as by",
+                "law established, that I will uphold the sovereignty and integrity of India",
+                "and that I will faithfully discharge the duty upon which I am about to",
+                "enter.”",
+                "that I will uphold the sovereignty and integrity of India, that I will duly",
+                "and allegiance to the Constitution of India as by law established, that I",
+                "will uphold the sovereignty and integrity of India, that I will faithfully",
+                "VII",
+                "A",
+                "Form of oath or affirmation to be made by a candidate for election to the",
+                "Legislature of a State:—",
+                "“I, A.B., having been nominated as a candidate to fill a seat",
+                "in the Legislative Assembly (or Legislative Council), do swear in",
+                "the name of God that I will bear true faith and allegiance to the",
+                "solemnly affirm",
+                "Constitution of India as by law established and that I will uphold the",
+                "sovereignty and integrity of India.”",
+                "B",
+                "Form of oath or affirmation to be made by a member of the Legislature",
+                "of a State:—",
+                "“I, A.B., having been elected (or nominated) a member of the Legislative",
+                "Assembly (or Legislative Council), do swear in the name of God that",
+                "solemnly affirm",
+                "I will bear true faith and allegiance to the Constitution of India as by",
+                "law established, that I will uphold the sovereignty and integrity of India",
+                "and that I will faithfully discharge the duty upon which I am about to",
+                "enter.”",
+                "established, that I will uphold the sovereignty and integrity of India, that I"
+            ],
+            "removed": [
+                "and allegiance to the Constitution of India as by law established,",
+                "that I will faithfully",
+                "",
+                "Form of oath or affirmation to be made by a member of",
+                "Parliament :-",
+                "\"I, A. B., having been elected (or nominated) a mem-",
+                "ber of the Council of States (or the House of the People) do",
+                "swear in the name of God/solemnly affirm that I will bear true faith and",
+                "allegiance to the Constitution of India as by law established",
+                "and that I will faithfully discharge the duty upon which I",
+                "am about to enter”.",
+                "that I will duly",
+                "",
+                "and allegiance to the Constitution of India as by law established, that I will f",
+                "aithfully",
+                "",
+                "VII",
+                "Form of oath or affirmation to be made by a member",
+                "of the Legislature of a State :-",
+                "\"I, A.B., having been elected (or nominated) a member",
+                "of the Legislative Assembly (or Legislative Council), do",
+                "swear in the name of God",
+                "/ solemnly affirm that I will bear true faith and",
+                "allegiance to the Constitution of India as by law established",
+                "and that I will faithfully discharge the duty upon which I",
+                "am about to enter.”",
+                "established, that I"
+            ]
+        }
+    ]
+}

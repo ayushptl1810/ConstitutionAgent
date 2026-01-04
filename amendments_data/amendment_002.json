@@ -1,0 +1,20 @@
+{
+    "amendment_number": 2,
+    "commit_hash": "4881bfe7e51f30cd50a99aff4218f49e9ea73740",
+    "date": "1953-05-01",
+    "title": "Amendment 2 2053-05-01",
+    "description": "Objectives\n\nRemoved the upper population limit for a parliamentary constituency by amending Article 81(1)(b).\n\nAmendments\n\nAmend article 81(1)(b).[6]\n\nCloses #6",
+    "changes": [
+        {
+            "file": "PART05.txt",
+            "added": [
+                "shall be not less than one member for every",
+                "750,000 of the population and not more than"
+            ],
+            "removed": [
+                "shall be not less than one member for every 750,000 of the population and",
+                "not more than"
+            ]
+        }
+    ]
+}

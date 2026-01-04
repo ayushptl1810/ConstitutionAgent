@@ -1,0 +1,23 @@
+{
+    "amendment_number": 81,
+    "commit_hash": "dc34d69e8be65461332d46e46be0589ae90072b5",
+    "date": "2006-09-06",
+    "title": "Amendment 81 2100-06-09",
+    "description": "Objectives\n\nProtect SCs and STs reservation in filling backlog of vacancies.\n\nAmendments\n\nAmend article 16.[86]\n\nCloses #85",
+    "changes": [
+        {
+            "file": "PART03.txt",
+            "added": [
+                "(4B) Nothing in this article shall prevent the State from considering any",
+                "unfilled vacancies of a year which are reserved for being filled up in that year",
+                "in accordance with any provision for reservation made under clause (4) or",
+                "clause (4A) as a separate class of vacancies to be filled up in any succeeding",
+                "year or years and such class of vacancies shall not be considered together with",
+                "the vacancies of the year in which they are being filled up for determining the",
+                "ceiling of fifty per cent. reservation on total number of vacancies of that year",
+                "."
+            ],
+            "removed": []
+        }
+    ]
+}

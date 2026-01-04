@@ -1,0 +1,30 @@
+{
+    "amendment_number": 51,
+    "commit_hash": "2626ca53d3f924ffa507d5d62e894c409d4ecd24",
+    "date": "1984-04-29",
+    "title": "Amendment 51 2084-04-29",
+    "description": "Objectives\n\nProvide reservation to Scheduled Tribes in Nagaland, Meghalaya, Mizoram and Arunachal Pradesh in Loksabha, similarly for Meghalaya and Arunachal in their Legislative Assemblies.\n\nAmendments\n\nAmend articles 330 and 332.[56]\n\nCloses #55",
+    "changes": [
+        {
+            "file": "PART16.txt",
+            "added": [
+                "(b) the Scheduled Tribes except the Scheduled Tribes in the",
+                "autonomous districts of Assam; and",
+                "the Scheduled Castes and the Scheduled Tribes, except the Scheduled Tribes in",
+                "the autonomous districts of Assam, in the Legislative Assembly of every State."
+            ],
+            "removed": [
+                "(b) the Scheduled Tribes except the Scheduled Tribes-",
+                "(i) in the tribal areas of Assam;",
+                "(ii) in Nagaland;",
+                "(iii) in Meghalaya;",
+                "(iv) in Arunachal Pradesh; and",
+                "(v) in Mizoram; and\";",
+                "",
+                "the Scheduled Castes and the Scheduled Tribes, except the Scheduled  Tribes",
+                "in the tribal areas of Assam, in Nagaland and in Meghalaya, in the Legislative A",
+                "ssembly of every State."
+            ]
+        }
+    ]
+}

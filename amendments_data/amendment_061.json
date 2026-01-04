@@ -1,0 +1,18 @@
+{
+    "amendment_number": 61,
+    "commit_hash": "af4674c56043e900848ccdaa531ff96f718ed4c9",
+    "date": "1989-03-28",
+    "title": "Amendment 61 2089-03-28",
+    "description": "Objectives\n\nReduce age for voting rights from 21 to 18.\n\nAmendments\n\nAmend article 326.[66]\n\nCloses #65",
+    "changes": [
+        {
+            "file": "PART15.txt",
+            "added": [
+                "India and who is not less than eighteen years of age on such date as may be"
+            ],
+            "removed": [
+                "India and who is not less than twenty-one years of age on such date as may be"
+            ]
+        }
+    ]
+}

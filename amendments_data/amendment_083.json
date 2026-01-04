@@ -1,0 +1,17 @@
+{
+    "amendment_number": 83,
+    "commit_hash": "57b7b2f826c301d70d005c8e70bd9ef97bd45614",
+    "date": "2009-08-09",
+    "title": "Amendment 83 2100-09-08",
+    "description": "Objectives\n\nExempt Arunachal Pradesh from reservation for Scheduled Castes in Panchayati Raj institutions.\n\nAmendments\n\nAmend article 243M.[88]\n\nCloses #87",
+    "changes": [
+        {
+            "file": "PART09.txt",
+            "added": [
+                "(3A) Nothing in article 243D, relating to reservation of seats for the",
+                "Scheduled Castes, shall apply to the State of Arunachal Pradesh."
+            ],
+            "removed": []
+        }
+    ]
+}

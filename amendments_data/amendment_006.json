@@ -1,0 +1,83 @@
+{
+    "amendment_number": 6,
+    "commit_hash": "940f552016559e3cb8fcf634b15a024e5e34cb1c",
+    "date": "1956-09-11",
+    "title": "Amendment 6 2056-09-11",
+    "description": "Objectives\n\nAmend the Union List and State List with respect to raising of taxes.\n\nAmendments\n\nAmend articles 269 and 286.\nAmend schedule 7.[10]\n\nCloses #10",
+    "changes": [
+        {
+            "file": "PART12.txt",
+            "added": [
+                "(g) taxes on the sale or purchase of goods other than newspapers, where such sal",
+                "e or purchase takes place in the course of inter-State trade or commerce;",
+                "(3) Parliament may by law formulate principles for determining when a sale or pu",
+                "rchase of goods takes place in the course of inter-State trade or commerce.",
+                "*",
+                "*",
+                "*",
+                "*",
+                "(2) Parliament may by law formulate principles for determining when a",
+                "sale or purchase of goods takes place in any of the ways mentioned in clause (1)",
+                ".",
+                "",
+                "",
+                "(3)  Any  law of a State shall, in so far as it imposes or  authorises",
+                "the  imposition of, a tax on the sale or purchase of goods declared by",
+                "Parliament  by law to be of special importance in inter-State trade or",
+                "commerce,  be subject to such restrictions and conditions in regard to",
+                "the system of levy, rates and other incidents of the tax as Parliament",
+                "may by law specify."
+            ],
+            "removed": [
+                "Explanation. For the purposes of sub-clause (a), a",
+                "sale or purchase shall be deemed to have taken place in the",
+                "State in which the goods have actually been delivered as a",
+                "direct result of such sale or purchase for the purpose of",
+                "consumption in that State, notwithstanding the fact that",
+                "under the general law relating to sale of goods the property",
+                "in the goods has by reason of such sale or purchase passed",
+                "in another State.",
+                "(2) Except in so far as Parliament may by law other-",
+                "wise provide, no law of a State shall impose, or authorise",
+                "the imposition of, a tax on the sale or purchase of any",
+                "goods where such sale or purchase takes place in the course",
+                "of inter-State trade or commerce :",
+                "",
+                "Provided that the President may by order direct that",
+                "any tax on the sale or purchase of goods which was being",
+                "lawfully levied by the Government of any State",
+                "immediately before the commencement of this Constitution",
+                "shall, notwithstanding that the imposition of such tax is",
+                "contrary to 'the provisions of this clause, continue to be",
+                "levied until the thirtyfirst day of March, 1951.",
+                "",
+                "(3) No law made by the Legislature of a State",
+                "imposing, or authorising the imposition of, a tax on the",
+                "",
+                "",
+                "",
+                "Arts. 287-288 } FINANCE 245",
+                "",
+                "sale or purchase of any such goods as have been declared",
+                "by Parliament by law to be essential for the life of the",
+                "community shall have effect unless it has been reserved",
+                "for the consideration of the President and has received his",
+                "assent."
+            ]
+        },
+        {
+            "file": "SCHEDULE07.txt",
+            "added": [
+                "92A. Taxes on the sale or purchase of goods other than newspapers, where",
+                "such sale or purchase takes place in the course of inter-State trade or",
+                "commerce.",
+                "54. Taxes on the sale or purchase of goods other than newspapers, subject",
+                "to the provisions of entry 92A of List I."
+            ],
+            "removed": [
+                "",
+                "54. Taxes on the sale or purchase of goods other than newspapers."
+            ]
+        }
+    ]
+}

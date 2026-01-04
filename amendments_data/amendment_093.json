@@ -1,0 +1,25 @@
+{
+    "amendment_number": 93,
+    "commit_hash": "2064aad0817025411f1f44456745070251f5fcd6",
+    "date": "2021-01-20",
+    "title": "Amendment 93 2106-01-20",
+    "description": "Objectives\n\nTo enable provision of reservation (27%) for Other Backward Class(OBCs) in government as well as private educational institutions.\n\nAmendments\n\nAmend article 15.[98]\n\nCloses #97",
+    "changes": [
+        {
+            "file": "PART03.txt",
+            "added": [
+                "(5) Nothing in this article or in sub-clause (g) of clause (1) of article 19",
+                "shall prevent the State from making any special provision, by law, for the",
+                "advancement of any socially and educationally backward classes of citizens or",
+                "for the Scheduled Castes or the Scheduled Tribes in so far as such special",
+                "provisions relate to their admission to educational institutions including priva",
+                "te",
+                "educational institutions, whether aided or unaided by the State, other than the",
+                "minority educational institutions referred to in clause (1) of article 30."
+            ],
+            "removed": [
+                ""
+            ]
+        }
+    ]
+}

@@ -1,0 +1,40 @@
+{
+    "amendment_number": 87,
+    "commit_hash": "8fafeaa5900d0b7a72a3d3ceb01c9295362b4a6c",
+    "date": "2006-06-22",
+    "title": "Amendment 87 2103-06-22",
+    "description": "Objectives\n\nExtend the usage of 2001 national census population figures for statewise distribution of parliamentary seats.\n\nAmendments\n\nAmend articles 81, 82, 170 and 330.[92]\n\nCloses #91",
+    "changes": [
+        {
+            "file": "PART05.txt",
+            "added": [
+                "the 2001 census.",
+                "readjusted on the basis of the 2001 census,"
+            ],
+            "removed": [
+                "the 1991 census.",
+                "readjusted on the basis of the 1991 census,"
+            ]
+        },
+        {
+            "file": "PART06.txt",
+            "added": [
+                "published, be construed as a reference to the 2001 census.",
+                "readjusted on the basis of the 2001 census,"
+            ],
+            "removed": [
+                "published, be construed as a reference to the 1991 census.",
+                "readjusted on the basis of the 1991 census,"
+            ]
+        },
+        {
+            "file": "PART16.txt",
+            "added": [
+                "published, be construed as a reference to the 2001 census."
+            ],
+            "removed": [
+                "published, be construed as a reference to the 1991 census."
+            ]
+        }
+    ]
+}

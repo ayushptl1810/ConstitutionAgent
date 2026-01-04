@@ -1,0 +1,85 @@
+{
+    "amendment_number": 38,
+    "commit_hash": "8d45590467b3c2dd260cfa66a7ad6b44a3b0efe4",
+    "date": "1975-06-01",
+    "title": "Amendment 38 2075-06-01",
+    "description": "Objectives\n\nEnhances the powers of President and Governors to pass ordinances.\n\nAmendments\n\nAmend articles 123, 213, 239B, 352, 356, 359 and 360.[42]\n\nCloses #42",
+    "changes": [
+        {
+            "file": "PART05.txt",
+            "added": [
+                "(4)  Notwithstanding anything in this Constitution, the  satisfaction",
+                "of the President mentioned in clause (1) shall be final and conclusive",
+                "and shall not be questioned in any court on any ground."
+            ],
+            "removed": []
+        },
+        {
+            "file": "PART06.txt",
+            "added": [
+                "(4)  Notwithstanding anything in this Constitution, the  satisfaction",
+                "of  the Governor mentioned in clause (1) shall be final and conclusive",
+                "and shall not be questioned in any court on any ground."
+            ],
+            "removed": []
+        },
+        {
+            "file": "PART08.txt",
+            "added": [
+                "(4)  Notwithstanding anything in this Constitution, the  satisfaction",
+                "of  the  administrator  mentioned  in clause (1) shall  be   final  and",
+                "conclusive and shall not be questioned in any court on any ground."
+            ],
+            "removed": []
+        },
+        {
+            "file": "PART18.txt",
+            "added": [
+                "(4) The power conferred on the President by this article shall include the",
+                "power to issue different Proclamations on different grounds, being war or",
+                "external aggression or internal disturbance or imminent danger of war or externa",
+                "l",
+                "aggression or internal disturbance, whether or not there is a Proclamation alrea",
+                "dy",
+                "issued by the President under clause (1) and such Proclamation is in operation.",
+                "(5) Notwithstanding anything in this Constitution,-",
+                "(a)  the  satisfaction  of the President mentioned in clause  (1)  and",
+                "clause  (3) shall be final and conclusive and shall not be  questioned",
+                "in any court on any ground;",
+                "(b) subject to the provisions of clause (2), neither the Supreme Court",
+                "nor any other court shall have jurisdiction to entertain any question,",
+                "on any ground, regarding the validity of-",
+                "(i)  a declaration made by Proclamation by the President to the effect",
+                "stated in clause (1);  or",
+                "(ii) the continued operation of such Proclamation.",
+                "(5)  Notwithstanding anything in this Constitution, the  satisfaction",
+                "of the President mentioned in clause (1) shall be final and conclusive",
+                "and shall not be questioned in any court on any ground.",
+                "(1A) While an order made under clause (1) mentioning any of the rights",
+                "conferred by Part III is in operation, nothing in that",
+                "Part conferring those rights shall restrict the power of the State as defined in",
+                "the",
+                "said Part to make any law or to take any executive action which the State would",
+                "but for the provisions contained in that Part be competent to make or to take,",
+                "but any law so made shall, to the extent of the incompetency, cease to have",
+                "effect as soon as the order aforesaid ceases to operate, except as respects thin",
+                "gs",
+                "done or omitted to be done before the law so ceases to have effect:",
+                "(5) Notwithstanding anything in this Constitution,-",
+                "(a) the satisfaction of the President mentioned in clause (1) shall be",
+                "final  and conclusive and shall not be questioned in any court on  any",
+                "ground;",
+                "(b) subject to the provisions of clause (2), neither the Supreme Court",
+                "nor any other court shall have jurisdiction to entertain any question,",
+                "on any ground, regarding the validity of-",
+                "(i)  a declaration made by Proclamation by the President to the effect",
+                "stated in clause (1);  or",
+                "(ii) the continued operation of such Proclamation."
+            ],
+            "removed": [
+                "",
+                ""
+            ]
+        }
+    ]
+}

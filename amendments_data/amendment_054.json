@@ -1,0 +1,45 @@
+{
+    "amendment_number": 54,
+    "commit_hash": "53cf87d0627550098015586535f3f127bbfb3994",
+    "date": "1986-04-01",
+    "title": "Amendment 54 2086-04-01",
+    "description": "Objectives\n\nIncrease the salary of Chief Justice of India & other Judges and to provide for determining future increases without the need for constitutional amendment.\n\nAmendments\n\nAmend articles 125 and 221.\nAmend schedule 2.[59]\n\nCloses #58",
+    "changes": [
+        {
+            "file": "PART05.txt",
+            "added": [
+                "the Supreme Court such salaries as may be determined by Parliament by law",
+                "and, until provision in that behalf is so made, such salaries as are specified i",
+                "n"
+            ],
+            "removed": [
+                "the Supreme Court such salaries as are specified in"
+            ]
+        },
+        {
+            "file": "PART06.txt",
+            "added": [
+                "each High Court such salaries as may be determined by Parliament by law and,",
+                "until provision in that behalf is so made, such salaries as are specified in the"
+            ],
+            "removed": [
+                "each High Court such salaries as are specified in the"
+            ]
+        },
+        {
+            "file": "SCHEDULE02.txt",
+            "added": [
+                "10,000 rupees. *",
+                "9,000 rupees. **",
+                "9,000 rupees *",
+                "8,000 rupees **"
+            ],
+            "removed": [
+                "5,000 rupees. *",
+                "4,000 rupees. **",
+                "4,000 rupees *",
+                "3,500 rupees **"
+            ]
+        }
+    ]
+}

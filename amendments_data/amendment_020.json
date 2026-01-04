@@ -1,0 +1,40 @@
+{
+    "amendment_number": 20,
+    "commit_hash": "fa9d029937df3714d52f41ee48f9841deefca15e",
+    "date": "1966-12-22",
+    "title": "Amendment 20 2066-12-22",
+    "description": "Objectives\n\nIndemnify & validate judgments, decrees, orders and sentences passed by judges and to validate the appointment, posting, promotion and transfer of judges barring a few who were not eligible for appointment under article 233. Amendment needed to overcome the effect of judgment invalidating appointments of certain judges in the state of Uttar Pradesh.\n\nAmendments\n\nInsert article 233A.[24]\n\nCloses #24",
+    "changes": [
+        {
+            "file": "PART06.txt",
+            "added": [
+                "233A. Validation of appointments of, and judgments, etc.,",
+                "delivered by, certain district judges.—Notwithstanding any judgment,",
+                "decree or order of any court,—",
+                "(a) (i) no appointment of any person already in the judicial service of",
+                "a State or of any person who has been for not less than seven years an",
+                "advocate or a pleader, to be a district judge in that State, and",
+                "(ii) no posting, promotion or transfer of any such person as a",
+                "district judge,",
+                "made at any time before the commencement of the Constitution (Twentieth",
+                "Amendment) Act, 1966, otherwise than in accordance with the provisions",
+                "of article 233 or article 235 shall be deemed to be illegal or void or ever to",
+                "have become illegal or void by reason only of the fact that such",
+                "appointment, posting, promotion or transfer was not made in accordance",
+                "with the said provisions;",
+                "(b) no jurisdiction exercised, no judgment, decree, sentence or order",
+                "passed or made, and no other act or proceeding done or taken, before the",
+                "commencement of the Constitution (Twentieth Amendment) Act, 1966",
+                "by, or before, any person appointed, posted, promoted or transferred as a",
+                "district judge in any State otherwise than in accordance with the",
+                "provisions of article 233 or article 235 shall be deemed to be illegal or",
+                "invalid or ever to have become illegal or invalid by reason only of the",
+                "fact that such appointment, posting, promotion or transfer was not made",
+                "in accordance with the said provisions."
+            ],
+            "removed": [
+                ""
+            ]
+        }
+    ]
+}

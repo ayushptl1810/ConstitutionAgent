@@ -1,0 +1,22 @@
+{
+    "amendment_number": 19,
+    "commit_hash": "efcb670c210b069e407cd1715108a0eb8380eec0",
+    "date": "1966-12-11",
+    "title": "Amendment 19 2066-12-11",
+    "description": "Objectives\n\nAbolish Election Tribunals and enable trial of election petitions by regular High Courts.\n\nAmendments\n\nAmend article 324.[23]\n\nCloses #23",
+    "changes": [
+        {
+            "file": "PART15.txt",
+            "added": [
+                "of President and Vice-President held under this Constitution shall be vested in",
+                "a"
+            ],
+            "removed": [
+                "of President and Vice-President held under this Constitution, including",
+                "the appointment of election tribunals for the decision of",
+                "doubts and disputes arising out of or in connection with",
+                "elections to Parliament and to the Legislatures of States shall be vested in a"
+            ]
+        }
+    ]
+}

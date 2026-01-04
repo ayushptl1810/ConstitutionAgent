@@ -1,0 +1,51 @@
+{
+    "amendment_number": 31,
+    "commit_hash": "f4f9a6f633e464350dd21f9cee08df50c380c68e",
+    "date": "1973-10-17",
+    "title": "Amendment 31 2073-10-17",
+    "description": "Objectives\n\nIncrease size of Parliament from 525 to 545 seats. Increased seats going to the new states formed in North East India and minor adjustment consequent to 1971 Delimitation exercise.\n\nAmendments\n\nAmend articles 81, 330 and 332.[35]\n\nCloses #35",
+    "changes": [
+        {
+            "file": "PART05.txt",
+            "added": [
+                "(a) not more than five hundred and thirty members chosen by direct",
+                "(b) not more than twenty members to represent the Union territories,",
+                "Provided that the provisions of sub-clause (a) of this clause shall not be",
+                "applicable for the purpose of allotment of seats in the House of the People to",
+                "any State so long as the population of that State does not exceed six millions."
+            ],
+            "removed": [
+                "(a) not more than five hundred members chosen by direct",
+                "(b) not more than twenty-five members to represent the Union territories,",
+                ""
+            ]
+        },
+        {
+            "file": "PART16.txt",
+            "added": [
+                "(b) the Scheduled Tribes except the Scheduled Tribes-",
+                "(i) in the tribal areas of Assam;",
+                "(ii) in Nagaland;",
+                "(iii) in Meghalaya;",
+                "(iv) in Arunachal Pradesh; and",
+                "(v) in Mizoram; and\";",
+                "",
+                "(3) Notwithstanding anything contained in clause (2), the number of",
+                "seats reserved in the House of the People for the Scheduled Tribes in the",
+                "autonomous districts of Assam shall bear to the total number of seats allotted t",
+                "o",
+                "that State a proportion not less than the population of the Scheduled Tribes in",
+                "the said autonomous districts bears to the total population of the State.",
+                "in the tribal areas of Assam, in Nagaland and in Meghalaya, in the Legislative A",
+                "ssembly of every State."
+            ],
+            "removed": [
+                "(b) the Scheduled Tribes except the Scheduled Tribesin the tribal areas of Assam",
+                "and in Nagaland, and\";",
+                "",
+                "in the tribal areas of Assam and in Nagaland, in the Legislative Assembly of eve",
+                "ry State."
+            ]
+        }
+    ]
+}

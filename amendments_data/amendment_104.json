@@ -1,0 +1,23 @@
+{
+    "amendment_number": 104,
+    "commit_hash": "27148613dbb547d1b75da33a480dbf9d179537b4",
+    "date": "2021-01-25",
+    "title": "Amendment 104 2120-01-25",
+    "description": "Objectives\n\nTo extend the reservation of seats for SCs and STs in the Lok Sabha and states assemblies from Seventy years to Eighty years. Removed the reserved seats for the Anglo-Indian community in the Lok Sabha and state assemblies.[113]\n\nAmendments\n\nAmend article 334.[112]\n\nCloses #108",
+    "changes": [
+        {
+            "file": "PART16.txt",
+            "added": [
+                "334. Reservation of seats and special representation to cease after certain",
+                "period.—Notwithstanding anything in the foregoing provisions of this",
+                "shall cease to have effect on the expiration of a period of eighty years in respect of clause (a) and seventy years in respect of",
+                "clause (b) from"
+            ],
+            "removed": [
+                "334. Reservation of seats and special representation to cease after",
+                "seventy years.—Notwithstanding anything in the foregoing provisions of this",
+                "shall cease to have effect on the expiration of a period of seventy years from"
+            ]
+        }
+    ]
+}

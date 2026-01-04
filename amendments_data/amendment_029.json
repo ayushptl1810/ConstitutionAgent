@@ -1,0 +1,19 @@
+{
+    "amendment_number": 29,
+    "commit_hash": "16dd8ea2b313939ce90f2bc8bb206c19d1c723b9",
+    "date": "1972-06-09",
+    "title": "Amendment 29 2072-06-09",
+    "description": "Objectives\n\nPlace land reform acts and amendments to these act under Schedule 9 of the constitution.\n\nAmendments\n\nAmend schedule 9.[33]\n\nCloses #33",
+    "changes": [
+        {
+            "file": "SCHEDULE09.txt",
+            "added": [
+                "65. The Kerala Land Reforms (Amendment) Act, 1969 (Kerala Act 35 of",
+                "1969).",
+                "66. The Kerala Land Reforms (Amendment) Act, 1971 (Kerala Act 25 of",
+                "1971)."
+            ],
+            "removed": []
+        }
+    ]
+}

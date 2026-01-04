@@ -1,0 +1,44 @@
+{
+    "amendment_number": 86,
+    "commit_hash": "b268f80406e3816edfb986091ec2ab1e10ecd16b",
+    "date": "2012-12-12",
+    "title": "Amendment 86 2102-12-12",
+    "description": "Objectives\n\nProvides Right to Education until the age of fourteen and Early childhood care until the age of six.\n\nAmendments\n\nAmend articles 45 and 51A.\nInsert article 21A.[91]\n\nCloses #90",
+    "changes": [
+        {
+            "file": "PART03.txt",
+            "added": [
+                "21A. Right to education.—The State shall provide free and compulsory",
+                "education to all children of the age of six to fourteen years in such manner as",
+                "the State may, by law, determine."
+            ],
+            "removed": [
+                ""
+            ]
+        },
+        {
+            "file": "PART04.txt",
+            "added": [
+                "45. Provision for early childhood care and education to children",
+                "below the age of six years.—The State shall endeavour to provide early",
+                "childhood care and education for all children until they complete the age of six",
+                "years."
+            ],
+            "removed": [
+                "45. The State shall endeavour to provide, within a",
+                "period of ten years from the commencement of this",
+                "Constitution, for free and compulsory education for all",
+                "children until they complete the age of fourteen years."
+            ]
+        },
+        {
+            "file": "PART04A.txt",
+            "added": [
+                "(k) who is a parent or guardian to provide opportunities for",
+                "education to his child or, as the case may be, ward between the age of",
+                "six and fourteen years."
+            ],
+            "removed": []
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "amendment_number": 70,
+    "commit_hash": "2f8e4cc381786d78448eb75077f60b59cf9025ff",
+    "date": "1991-12-21",
+    "title": "Amendment 70 2091-12-21",
+    "description": "Objectives\n\nInclude National Capital Territory of Delhi and Union Territory of Pondicherry in Electoral College for Presidential election.\n\nAmendments\n\nAmend articles 54 and 239AA.[75]\n\nCloses #74",
+    "changes": [
+        {
+            "file": "PART05.txt",
+            "added": [
+                "Explanation.—In this article and in article 55, “State” includes the",
+                "National Capital Territory of Delhi and the Union territory of *Pondicherry."
+            ],
+            "removed": [
+                ""
+            ]
+        },
+        {
+            "file": "PART08.txt",
+            "added": [
+                "(7) (a) Parliament may, by law, make provisions for giving effect to, or",
+                "(b) Any such law as is referred to in sub-clause (a) shall not be deemed",
+                "to be an amendment of this Constitution for the purposes of article 368",
+                "notwithstanding that it contains any provision which amends or has the effect",
+                "of amending, this Constitution."
+            ],
+            "removed": [
+                "(7) Parliament may, by law, make provisions for giving effect to, or",
+                ""
+            ]
+        }
+    ]
+}

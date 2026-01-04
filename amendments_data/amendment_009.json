@@ -1,0 +1,34 @@
+{
+    "amendment_number": 9,
+    "commit_hash": "3f8ac81f396460efdcb07c2894457b1547a8eb5f",
+    "date": "1960-12-28",
+    "title": "Amendment 9 2060-12-28",
+    "description": "Objectives\n\nMinor adjustments to territory of Indian Union consequent to agreement with Pakistan for settlement of disputes by demarcation of border villages, etc.\n\nAmendments\n\nAmend schedule 1.[13]\n\nCloses #13",
+    "changes": [
+        {
+            "file": "SCHEDULE01.txt",
+            "added": [
+                "le to the Assam (Alteration of Boundaries) Act, 1951 and the territories referre",
+                "d to  in Part  I  of the First Schedule to the Constitution  (Ninth  Amendment)",
+                "Act, 1960.",
+                "",
+                "ganisation Act, 1956 but excluding the territories referred  to  in  Part II of",
+                "the First Schedule  to  the   Constitution (Ninth Amendment) Act, 1960.",
+                "",
+                "of the Bihar and West Bengal (Transfer of Territories) Act, 1956 but excluding",
+                "the territories referred  to  in  Part III of the First Schedule to  the   Const",
+                "itution (Ninth Amendment) Act, 1960.",
+                "rovince under the name of Tripura but  excluding   the territories  referred  to",
+                "in  Part IV of the First  Schedule   to  the Constitution (Ninth Amendment) Ac",
+                "t, 1960.",
+                ""
+            ],
+            "removed": [
+                "le to the Assam (Alteration of Boundaries) Act, 1951.",
+                "ganisation Act, 1956.",
+                "of the Bihar and West Bengal (Transfer of Territories) Act, 1956.",
+                "rovince under the name of Tripura."
+            ]
+        }
+    ]
+}

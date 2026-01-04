@@ -1,0 +1,20 @@
+{
+    "amendment_number": 56,
+    "commit_hash": "170a9c30a8338f1f9acc0573527fc7dafa2c0cf5",
+    "date": "1987-05-30",
+    "title": "Amendment 56 2087-05-30",
+    "description": "Objectives\n\nTransition provision to enable formation of state of Goa.\n\nAmendments\n\nInsert article 371I.[61]\n\nCloses #60",
+    "changes": [
+        {
+            "file": "PART21.txt",
+            "added": [
+                "371-I. Special provision with respect to the State of Goa.—",
+                "Notwithstanding anything in this Constitution, the Legislative Assembly of the",
+                "State of Goa shall consist of not less than thirty members."
+            ],
+            "removed": [
+                ""
+            ]
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+    "amendment_number": 94,
+    "commit_hash": "9587ffc71c9d182f7f997bcb1301cc6935af641d",
+    "date": "2006-12-06",
+    "title": "Amendment 94 2106-06-12",
+    "description": "Objectives\n\nTo provide for a Minister of Tribal Welfare in newly created Jharkhand and Chhattisgarh States including Madhya Pradesh and Orissa.\n\nAmendments\n\nAmend article 164.[99]\n\nCloses #98",
+    "changes": [
+        {
+            "file": "PART06.txt",
+            "added": [
+                "Provided that in the States of Chhattisgarh, Jharkhand, Madhya Pradesh",
+                ""
+            ],
+            "removed": [
+                "Provided that in the States of Bihar, Madhya Pradesh",
+                ""
+            ]
+        }
+    ]
+}

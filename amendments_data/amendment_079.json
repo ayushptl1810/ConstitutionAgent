@@ -1,0 +1,18 @@
+{
+    "amendment_number": 79,
+    "commit_hash": "7e9b2f2afdfee14c281b961b7b3acddf5b530740",
+    "date": "2021-01-25",
+    "title": "Amendment 79 2100-01-25",
+    "description": "Objectives\n\nExtend reservation for SCs and STs and nomination of Anglo Indian members in Parliament and State Assemblies for another ten years i.e. up to 2010.\n\nAmendments\n\nAmend article 334.[84]\n\nCloses #83",
+    "changes": [
+        {
+            "file": "PART16.txt",
+            "added": [
+                "sixty years.—Notwithstanding anything in the foregoing provisions of this"
+            ],
+            "removed": [
+                "fifty years.—Notwithstanding anything in the foregoing provisions of this"
+            ]
+        }
+    ]
+}

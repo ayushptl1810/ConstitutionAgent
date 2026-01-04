@@ -1,0 +1,30 @@
+{
+  "amendment_number": 105,
+  "date": "2021-08-19",
+  "title": "Amendment 105",
+  "description": "To restore the power of state governments to identify and specify Socially and Educationally Backward Classes (SEBCs).",
+  "changes": [
+    {
+      "file": "PART16.txt",
+      "added": [
+        "Provided that nothing in this clause shall apply for the purposes of clause (3) of article 342A.",
+        "342A. Socially and educationally backward classes.—(1) The President may with respect to any State or Union territory, and where it is a State, after consultation with the Governor thereof, by public notification, specify the socially and educationally backward classes which shall for the purposes of this Constitution be deemed to be socially and educationally backward classes in relation to that State or Union territory, as the case may be.",
+        "(2) Parliament may by law include in or exclude from the Central List of socially and educationally backward classes specified in a notification issued under clause (1) any socially and educationally backward class, but save as aforesaid a notification issued under the said clause shall not be varied by any subsequent notification.",
+        "(3) Notwithstanding anything contained in clauses (1) and (2), every State or Union territory may, by law, prepare and maintain, for its own purposes, a list of socially and educationally backward classes, entries in which may be different from the Central List."
+      ],
+      "removed": [
+        "342A. Socially and educationally backward classes.—(1) The President may with respect to any State or Union territory, and where it is a State, after consultation with the Governor thereof, by public notification, specify the socially and educationally backward classes which shall for the purposes of this Constitution be deemed to be socially and educationally backward classes in relation to that State or Union territory, as the case may be.",
+        "(2) Parliament may by law include in or exclude from the Central List of socially and educationally backward classes specified in a notification issued under clause (1) any socially and educationally backward class, but save as aforesaid a notification issued under the said clause shall not be varied by any subsequent notification."
+      ]
+    },
+    {
+      "file": "PART19.txt",
+      "added": [
+        "(26C) \"socially and educationally backward classes\" means such backward classes as are so deemed under article 342A for the purposes of the Central Government or the State or Union territory, as the case may be.\""
+      ],
+      "removed": [
+        "(26C) \"socially and educationally backward classes\" means such backward classes as are so deemed under article 342A for the purposes of this Constitution."
+      ]
+    }
+  ]
+}

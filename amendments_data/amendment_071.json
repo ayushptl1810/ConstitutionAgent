@@ -1,0 +1,37 @@
+{
+    "amendment_number": 71,
+    "commit_hash": "a2659bb8d89adcc20eaca482e220cd3002b17057",
+    "date": "1992-08-31",
+    "title": "Amendment 71 2092-08-31",
+    "description": "Objectives\n\nInclude Konkani, Manipuri and Nepali as official languages.\n\nAmendments\n\nAmend schedule 8.[76]\n\nCloses #75",
+    "changes": [
+        {
+            "file": "SCHEDULE08.txt",
+            "added": [
+                "7. Konkani.",
+                "8. Malayalam.",
+                "9. Manipuri.",
+                "10. Marathi.",
+                "11. Nepali.",
+                "12. Oriya",
+                "13. Punjabi.",
+                "14. Sanskrit.",
+                "15. Sindhi.",
+                "16. Tamil.",
+                "17. Telugu.",
+                "18. Urdu"
+            ],
+            "removed": [
+                "7. Malayalam.",
+                "8. Marathi.",
+                "9. Oriya",
+                "10. Punjabi.",
+                "11. Sanskrit.",
+                "12. Sindhi.",
+                "13. Tamil.",
+                "14. Telugu.",
+                "15. Urdu"
+            ]
+        }
+    ]
+}

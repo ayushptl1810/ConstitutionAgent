@@ -1,0 +1,26 @@
+{
+    "amendment_number": 75,
+    "commit_hash": "08d65b828f45cd6cbcb8e3ecd70507b3b6092bc4",
+    "date": "1994-05-15",
+    "title": "Amendment 75 2094-05-15",
+    "description": "Objectives\n\nProvisions for setting up Rent Control Tribunals.\n\nAmendments\n\nAmend article 323B.[80]\n\nCloses #79",
+    "changes": [
+        {
+            "file": "PART14A.txt",
+            "added": [
+                "(h) rent, its regulation and control and tenancy issues including the",
+                "right, title and interest of landlords and tenants;",
+                "(i) offences against laws with respect to any of the matters specified",
+                "in sub-clauses (a) to (h) and fees in respect of any of those matters;",
+                "(j) any matter incidental to any of the matters specified in sub-clauses",
+                "(a) to (i)."
+            ],
+            "removed": [
+                "(h) offences against laws with respect to any of the matters specified",
+                "in sub-clauses (a) to (g) and fees in respect of any of those matters;",
+                "(i) any matter incidental to any of the matters specified in sub-clauses",
+                "(a) to (h)."
+            ]
+        }
+    ]
+}

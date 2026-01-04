@@ -1,0 +1,24 @@
+{
+    "amendment_number": 77,
+    "commit_hash": "a8ac9f5509387a5a123e0f4b09fc4d9a641bdc79",
+    "date": "1995-06-17",
+    "title": "Amendment 77 2095-06-17",
+    "description": "Objectives\n\nA technical amendment to protect reservation to SCs and STs Employees in promotions.\n\nAmendments\n\nAmend article 16.[82]\n\nCloses #81",
+    "changes": [
+        {
+            "file": "PART03.txt",
+            "added": [
+                "(4A) Nothing in this article shall prevent the State from making any",
+                "provision for reservation in matters of promotion",
+                "to any class or classes of posts in the services under the State in favour of th",
+                "e",
+                "Scheduled Castes and the Scheduled Tribes which, in the opinion of the State,",
+                "are not adequately represented in the services under the State.",
+                "8"
+            ],
+            "removed": [
+                "8"
+            ]
+        }
+    ]
+}

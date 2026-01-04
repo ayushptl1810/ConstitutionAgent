@@ -1,0 +1,89 @@
+{
+    "amendment_number": 46,
+    "commit_hash": "dcf27ec396f445a512f0a0e7f7c72d4a1f9ad06d",
+    "date": "1983-02-02",
+    "title": "Amendment 46 2083-02-02",
+    "description": "Objectives\n\nAmendment to negate judicial pronouncements on scope and applicability on Sales Tax.\n\nAmendments\n\nAmend articles 269, 286 and 366.\nAmend schedule 7.[51]\n\nCloses #50",
+    "changes": [
+        {
+            "file": "PART12.txt",
+            "added": [
+                "(h) taxes on the consignment of goods (whether the consignment is to the person",
+                "making it or to any other person), where such consignment takes place in the cou",
+                "rse of inter-State trade or commerce.",
+                "rchase of, or consignment of, goods takes place in the course of inter-State tra",
+                "de or commerce.",
+                "(3) Any law of a State shall, in so far as it imposes, or authorises the",
+                "imposition of,—",
+                "(a) a tax on the sale or purchase of goods declared by Parliament",
+                "by law to be of special importance in inter-State trade or commerce; or",
+                "(b) a tax on the sale or purchase of goods, being a tax of the",
+                "nature referred to in sub-clause (b), sub-clause (c) or sub-clause (d) of",
+                "clause (29A) of article 366,",
+                "be subject to such restrictions and conditions in regard to the system of levy,",
+                "rates and other incidents of the tax as Parliament may by law specify."
+            ],
+            "removed": [
+                "",
+                "rchase of goods takes place in the course of inter-State trade or commerce.",
+                "",
+                "",
+                "(3)  Any  law of a State shall, in so far as it imposes or  authorises",
+                "the  imposition of, a tax on the sale or purchase of goods declared by",
+                "Parliament  by law to be of special importance in inter-State trade or",
+                "commerce,  be subject to such restrictions and conditions in regard to",
+                "the system of levy, rates and other incidents of the tax as Parliament",
+                "may by law specify.",
+                ""
+            ]
+        },
+        {
+            "file": "PART19.txt",
+            "added": [
+                "(29A) “tax on the sale or purchase of goods” includes—",
+                "(a) a tax on the transfer, otherwise than in pursuance of a",
+                "contract, of property in any goods for cash, deferred payment or",
+                "other valuable consideration;",
+                "",
+                "196",
+                "",
+                "THE CONSTITUTION OF INDIA",
+                "(b) a tax on the transfer of property in goods (whether as",
+                "goods or in some other form) involved in the execution of a",
+                "works contract;",
+                "(c) a tax on the delivery of goods on hire-purchase or any",
+                "system of payment by instalments;",
+                "(d) a tax on the transfer of the right to use any goods for",
+                "any purpose (whether or not for a specified period) for cash,",
+                "deferred payment or other valuable consideration;",
+                "(e) a tax on the supply of goods by any unincorporated",
+                "association or body of persons to a member thereof for cash,",
+                "deferred payment or other valuable consideration;",
+                "(f) a tax on the supply, by way of or as part of any service",
+                "or in any other manner whatsoever, of goods, being food or any",
+                "other article for human consumption or any drink (whether or not",
+                "intoxicating), where such supply or service, is for cash, deferred",
+                "payment or other valuable consideration,",
+                "and such transfer, delivery or supply of any goods shall be deemed to be",
+                "a sale of those goods by the person making the transfer, delivery or",
+                "supply and a purchase of those goods by the person to whom such",
+                "transfer, delivery or supply is made;"
+            ],
+            "removed": [
+                "",
+                ""
+            ]
+        },
+        {
+            "file": "SCHEDULE07.txt",
+            "added": [
+                "92B. Taxes on the consignments of goods (whether the consignment is to",
+                "the person making it or to any other person), where such consignment takes",
+                "place in the course of inter-State trade or commerce."
+            ],
+            "removed": [
+                ""
+            ]
+        }
+    ]
+}

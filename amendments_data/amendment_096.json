@@ -1,0 +1,20 @@
+{
+    "amendment_number": 96,
+    "commit_hash": "28e167df9aa0152cc08f42754ec505fde10ca313",
+    "date": "2009-09-23",
+    "title": "Amendment 96 2111-09-23",
+    "description": "Objectives\n\nSubstituted \"Odia\" for \"Oriya\".\n\nAmendments\n\nAmend schedule 8.[101]\n\nCloses #100",
+    "changes": [
+        {
+            "file": "SCHEDULE08.txt",
+            "added": [
+                "15. Odia",
+                ""
+            ],
+            "removed": [
+                "15. Oriya",
+                ""
+            ]
+        }
+    ]
+}

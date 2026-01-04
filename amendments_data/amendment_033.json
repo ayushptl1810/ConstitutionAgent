@@ -1,0 +1,41 @@
+{
+    "amendment_number": 33,
+    "commit_hash": "b94143b158be9e18f4874d9bf20b78110ebe9493",
+    "date": "1974-05-19",
+    "title": "Amendment 33 2074-05-19",
+    "description": "Objectives\n\nPrescribes procedure for resignation by members of parliament and state legislatures and the procedure for verification and acceptance of resignation by house speaker.\n\nAmendments\n\nAmend articles 101 and 190.[37]\n\nCloses #37",
+    "changes": [
+        {
+            "file": "PART05.txt",
+            "added": [
+                "Chairman or the Speaker, as the case may be, and his resignation is",
+                "accepted by the Chairman or the Speaker, as the case may be,",
+                "Provided that in the case of any resignation referred to in sub-clause (b),",
+                "if from information received or otherwise and after making such inquiry as he",
+                "thinks fit, the Chairman or the Speaker, as the case may be, is satisfied that",
+                "such resignation is not voluntary or genuine, he shall not accept such",
+                "resignation."
+            ],
+            "removed": [
+                "Chairman or the Speaker, as the case may be,",
+                ""
+            ]
+        },
+        {
+            "file": "PART06.txt",
+            "added": [
+                "speaker or the Chairman, as the case may be, and his resignation is",
+                "accepted by the Speaker or the Chairman, as the case may be,",
+                "Provided that in the case of any resignation referred to in sub-clause (b), if",
+                "from information received or otherwise and after making such inquiry as he",
+                "thinks fit, the Speaker or the Chairman, as the case may be, is satisfied that s",
+                "uch",
+                "resignation is not voluntary or genuine, he shall not accept such resignation.",
+                ""
+            ],
+            "removed": [
+                "speaker or the Chairman, as the case may be,"
+            ]
+        }
+    ]
+}

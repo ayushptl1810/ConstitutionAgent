@@ -1,0 +1,25 @@
+{
+    "amendment_number": 64,
+    "commit_hash": "920f0b941712f8103c6dc75870336447601fdd86",
+    "date": "1990-04-16",
+    "title": "Amendment 64 2090-04-16",
+    "description": "Objectives\n\nArticle 356 amended to permit President's rule up to three years and six months in the state of Punjab.\n\nAmendments\n\nAmend article 356.[69]\n\nCloses #68",
+    "changes": [
+        {
+            "file": "PART18.txt",
+            "added": [
+                "Provided also that in the case of the Proclamation issued under clause (1)",
+                "on the 11th day of May, 1987 with respect to the State of Punjab, the reference",
+                "in the first proviso to this clause to “three years” shall be construed as a",
+                "reference to three years and six months years.",
+                "Provided that nothing in this clause shall apply to the Proclamation",
+                "issued under clause (1) on the 11th day of May, 1987 with respect to the State",
+                "of Punjab."
+            ],
+            "removed": [
+                "",
+                ""
+            ]
+        }
+    ]
+}

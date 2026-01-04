@@ -1,0 +1,24 @@
+{
+    "amendment_number": 37,
+    "commit_hash": "72b5d722915956de0ac3cb8a0ec32f6711e7f37d",
+    "date": "1975-05-03",
+    "title": "Amendment 37 2075-05-03",
+    "description": "Objectives\n\nFormation of Arunachal Pradesh legislative assembly.\n\nAmendments\n\nAmend articles 239A and 240.[41]\n\nCloses #41",
+    "changes": [
+        {
+            "file": "PART08.txt",
+            "added": [
+                "Union territory of Puducherry—",
+                "a Legislature for the Union territory of Puducherry, the President shall not",
+                "the Union territory of Puducherry is dissolved, or the functioning of that body"
+            ],
+            "removed": [
+                "Union territory of Goa,  Daman  and  Diu,   Pondicherry  and   Mizoram—",
+                "a Legislature for the Union territory of Goa, Daman and Diu,",
+                "Pondicherry or Mizoram, the President shall not",
+                "the Union territory of Pondicherry  or",
+                "Mizoram is dissolved, or the functioning of that body"
+            ]
+        }
+    ]
+}
