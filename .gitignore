@@ -1,3 +1,4 @@
 .env
 qdrant_storage/
 __pycache__
+extracted_data
