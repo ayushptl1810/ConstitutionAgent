@@ -13,6 +13,15 @@ class Settings(BaseSettings):
     QDRANT_COLLECTION_NAME: str = "test_collection"
 
     # Gemini Settings (captured from .env)
+    # Neo4j Settings
+    NEO4J_HOST: str = "localhost"
+    NEO4J_HTTP_PORT: int = 7474
+    NEO4J_BOLT_PORT: int = 7687
+    NEO4J_USER: str = "neo4j"
+    NEO4J_PASSWORD: str = "password"
+    NEO4J_CONTAINER_NAME: str = "constitution_neo4j"
+    NEO4J_DOCKER_IMAGE: str = "neo4j:latest"
+
     GEMINI_API_KEY: str | None = None
     GEMINI_API_MODEL: str | None = None
 
