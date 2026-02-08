@@ -15,17 +15,18 @@ class IngestionService:
         self.collection_name = "constitution_amendments"
         
     def ensure_collection(self):
-        if not self.client.collection_exists(self.collection_name):
-            print(f"Creating collection '{self.collection_name}'...")
-            self.client.create_collection(
-                collection_name=self.collection_name,
-                vectors_config=models.VectorParams(
-                    size=1024,  # mxbai-embed-large-v1 dimension
-                    distance=models.Distance.COSINE
-                )
+        if self.client.collection_exists(self.collection_name):
+            print(f"Collection '{self.collection_name}' exists. Deleting for fresh start...")
+            self.client.delete_collection(self.collection_name)
+        
+        print(f"Creating collection '{self.collection_name}'...")
+        self.client.create_collection(
+            collection_name=self.collection_name,
+            vectors_config=models.VectorParams(
+                size=384,  # all-MiniLM-L6-v2 dimension is 384
+                distance=models.Distance.COSINE
             )
-        else:
-            print(f"Collection '{self.collection_name}' already exists.")
+        )
 
     def ingest_all(self):
         self.ensure_collection()

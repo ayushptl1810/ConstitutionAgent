@@ -11,7 +11,7 @@ class Chunk:
     metadata: Dict[str, Any] = field(default_factory=dict)
 
 class HybridChunker:
-    def __init__(self, model_name: str = "mixedbread-ai/mxbai-embed-large-v1"):
+    def __init__(self, model_name: str = "all-MiniLM-L6-v2"):
         """
         Initialize the HybridChunker.
         
@@ -51,65 +51,6 @@ class HybridChunker:
                 id=f"{file_id}_0",
                 text=text,
                 metadata={**metadata, "strategy": "simple"}
-            ))
-            
-        return chunks
-
-    def _semantic_chunking(self, text: str, id_prefix: str, metadata: Dict[str, Any], window_size: int = 1) -> List[Chunk]:
-        """
-        Splits text into chunks based on semantic similarity between consecutive sentences.
-        """
-        # 1. Split into sentences (simple regex split)
-        # Note: For production, use a proper sentence tokenizer like nltk
-        sentences = re.split(r'(?<=[.!?])\s+', text)
-        sentences = [s.strip() for s in sentences if s.strip()]
-        
-        if not sentences:
-            return []
-            
-        # 2. Embed sentences
-        embeddings = self.model.encode(sentences)
-        
-        # 3. Calculate cosine distances between adjacent sentences (or window)
-        distances = []
-        for i in range(len(embeddings) - 1):
-            sim = np.dot(embeddings[i], embeddings[i+1]) / (np.linalg.norm(embeddings[i]) * np.linalg.norm(embeddings[i+1]))
-            distance = 1 - sim
-            distances.append(distance)
-            
-        # 4. Determine breakpoints
-        # We use a percentile to determine the threshold for splitting
-        # High distance = low similarity = good place to split
-        if not distances:
-            return [Chunk(id=f"{id_prefix}_0", text=text, metadata={**metadata, "strategy": "semantic"})]
-            
-        breakpoint_percentile = 80 # Split at the top 20% most dissimilar transitions
-        threshold = np.percentile(distances, breakpoint_percentile)
-        
-        indices_to_split = [i + 1 for i, d in enumerate(distances) if d >= threshold]
-        
-        # 5. Create chunks
-        chunks = []
-        start_idx = 0
-        chunk_count = 0
-        
-        for end_idx in indices_to_split:
-            chunk_text = " ".join(sentences[start_idx:end_idx])
-            chunks.append(Chunk(
-                id=f"{id_prefix}_{chunk_count}",
-                text=chunk_text,
-                metadata={**metadata, "strategy": "semantic"}
-            ))
-            chunk_count += 1
-            start_idx = end_idx
-            
-        # Add the last chunk
-        if start_idx < len(sentences):
-            chunk_text = " ".join(sentences[start_idx:])
-            chunks.append(Chunk(
-                id=f"{id_prefix}_{chunk_count}",
-                text=chunk_text,
-                metadata={**metadata, "strategy": "semantic"}
             ))
             
         return chunks

@@ -41,8 +41,8 @@ class GraphIngestionService:
 
     def ingest_all(self):
         self.setup_schema()
-        # Ensure clean state ? Or append? Typically clean for dev.
-        # self.clear_database() # Uncomment if you want fresh start every time.
+        # Ensure clean state
+        self.clear_database() 
         
         root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         extracted_dir = os.path.join(root_dir, "extracted_data")

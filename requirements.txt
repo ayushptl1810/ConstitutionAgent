@@ -5,4 +5,9 @@ pydantic-settings
 sentence-transformers 
 numpy
 neo4j
-google-generativeai
+langgraph 
+langchain 
+langchain-core
+groq
+pytest
+pytest-asyncio

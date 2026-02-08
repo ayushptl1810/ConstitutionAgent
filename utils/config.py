@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     QDRANT_PORT: int = 6333
     QDRANT_DOCKER_IMAGE: str = "qdrant/qdrant"
     QDRANT_CONTAINER_NAME: str = "fastapi_qdrant_instance"
-    QDRANT_COLLECTION_NAME: str = "test_collection"
+    QDRANT_COLLECTION_NAME: str = "constitution_amendments"
 
     # Gemini Settings (captured from .env)
     # Neo4j Settings
@@ -24,6 +24,10 @@ class Settings(BaseSettings):
 
     GEMINI_API_KEY: str | None = None
     GEMINI_API_MODEL: str | None = None
+
+    # Groq Settings
+    GROQ_API_KEY: str | None = None
+    GROQ_MODEL: str = "qwen/qwen3-32b"
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
