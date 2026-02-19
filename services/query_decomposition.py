@@ -15,6 +15,56 @@ class QueryDecomposerService:
         else:
             raise ValueError("GROQ_API_KEY is not set.")
 
+    def _get_json_response(self, prompt: str) -> dict:
+        """Robust method to get JSON response, handling API errors and Markdown"""
+        import re
+        import time
+        
+        for attempt in range(3):
+            try:
+                # Primary Strategy: Strict JSON Mode
+                try:
+                    chat_completion = self.client.chat.completions.create(
+                        messages=[
+                            {"role": "system", "content": "You are a helpful assistant that outputs JSON."},
+                            {"role": "user", "content": prompt}
+                        ],
+                        model=self.model_name,
+                        temperature=0,
+                        response_format={"type": "json_object"}
+                    )
+                    content = chat_completion.choices[0].message.content
+                    return json.loads(content.strip())
+                except Exception as api_err:
+                    # Fallback Strategy: Text Mode if JSON validation fails
+                    if "400" in str(api_err) or "json_validate_failed" in str(api_err):
+                        print(f"JSON Mode failed. Falling back to Text Mode (Attempt {attempt+1})...")
+                        chat_completion = self.client.chat.completions.create(
+                            messages=[
+                                {"role": "system", "content": "You are a helpful assistant that outputs JSON."},
+                                {"role": "user", "content": prompt + "\n\nOUTPUT RAW JSON ONLY. NO MARKDOWN."}
+                            ],
+                            model=self.model_name,
+                            temperature=0
+                        )
+                        content = chat_completion.choices[0].message.content
+                        
+                        # Strip Markdown Code Blocks
+                        match = re.search(r"```(?:json)?(.*?)```", content, re.DOTALL)
+                        if match:
+                            content = match.group(1)
+                        
+                        return json.loads(content.strip())
+                    raise api_err
+                    
+            except Exception as e:
+                print(f"Error in LLM request (Attempt {attempt+1}): {e}")
+                if attempt < 2:
+                    time.sleep(2)
+                else:
+                    return {}
+        return {}
+
     def decompose(self, query: str) -> dict:
         prompt = f"""
 You are a constitutional query classifier. Analyze the user's question and extract structured information.
@@ -42,37 +92,16 @@ Return ONLY valid JSON, no other text:
 }}
         """
         
-        try:
-            result_text = ""
-            if self.provider == "groq":
-                chat_completion = self.client.chat.completions.create(
-                    messages=[
-                        {"role": "system", "content": "You are a helpful assistant that outputs JSON."},
-                        {"role": "user", "content": prompt}
-                    ],
-                    model=self.model_name,
-                    response_format={"type": "json_object"}
-                )
-                result_text = chat_completion.choices[0].message.content
-            else:
-                response = self.model.generate_content(prompt)
-                result_text = response.text.strip()
-            
-            # Clean markdown code blocks if present
-            if result_text.startswith("```json"):
-                result_text = result_text[7:]
-            if result_text.endswith("```"):
-                result_text = result_text[:-3]
-            
-            return json.loads(result_text.strip())
-        except Exception as e:
-            # Fallback for error handling
-            print(f"Error in query decomposition: {e}")
+        result = self._get_json_response(prompt)
+        
+        if not result:
             return {
                 "query_type": "simple_article",
                 "intent": "explain",
                 "entities": {"articles": [], "amendments": [], "years": []},
                 "complexity": "simple",
                 "raw_query": query,
-                "error": str(e)
+                "error": "Error in query decomposition"
             }
+            
+        return result

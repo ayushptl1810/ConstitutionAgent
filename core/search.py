@@ -7,7 +7,7 @@ class SearchService:
     def __init__(self):
         self.client = QdrantClient(host=settings.QDRANT_HOST, port=settings.QDRANT_PORT)
         # We need an embedding model to vectorize the query
-        self.encoder = SentenceTransformer('all-MiniLM-L6-v2') 
+        self.encoder = SentenceTransformer('BAAI/bge-small-en-v1.5') 
         self.collection_name = settings.QDRANT_COLLECTION_NAME
 
     def search(self, query: str, scope: dict = None, limit: int = 15) -> list:
@@ -27,21 +27,21 @@ class SearchService:
             if scope.get("article_numbers"):
                 # "match any of these articles" -> FieldCondition with match any
                 conditions.append(models.FieldCondition(
-                    key="metadata.article_number",
+                    key="article_number",
                     match=models.MatchAny(any=scope["article_numbers"])
                 ))
             
             # Filter by Parts
             if scope.get("parts"):
                 conditions.append(models.FieldCondition(
-                    key="metadata.part",
+                    key="affected_part",
                     match=models.MatchAny(any=scope["parts"])
                 ))
 
             # Filter by Amendments (if specifically requested)
             if scope.get("amendment_ids"):
                  conditions.append(models.FieldCondition(
-                    key="metadata.amendment_number",
+                    key="amendment_number",
                     match=models.MatchAny(any=scope["amendment_ids"])
                 ))
             
@@ -72,7 +72,7 @@ class SearchService:
                     "id": hit.id,
                     "score": hit.score,
                     "text": hit.payload.get("text", ""),
-                    "metadata": hit.payload.get("metadata", {}),
+                    "metadata": hit.payload,
                     "full_chunk": hit.payload
                 })
             return chunks

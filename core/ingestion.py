@@ -23,7 +23,7 @@ class IngestionService:
         self.client.create_collection(
             collection_name=self.collection_name,
             vectors_config=models.VectorParams(
-                size=384,  # all-MiniLM-L6-v2 dimension is 384
+                size=384,  # BAAI/bge-small-en-v1.5 dimension is 384
                 distance=models.Distance.COSINE
             )
         )

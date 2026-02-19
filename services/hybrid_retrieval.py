@@ -45,6 +45,7 @@ Task: Return strategy JSON.
                     {"role": "user", "content": prompt}
                 ],
                 model=self.model_name,
+                temperature=0,
                 response_format={"type": "json_object"}
             )
             result_text = chat_completion.choices[0].message.content

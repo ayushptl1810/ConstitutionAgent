@@ -11,7 +11,7 @@ class Chunk:
     metadata: Dict[str, Any] = field(default_factory=dict)
 
 class HybridChunker:
-    def __init__(self, model_name: str = "all-MiniLM-L6-v2"):
+    def __init__(self, model_name: str = "BAAI/bge-small-en-v1.5"):
         """
         Initialize the HybridChunker.
         

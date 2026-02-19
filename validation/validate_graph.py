@@ -1,3 +1,9 @@
+import sys
+import os
+
+# Ensure project root is in sys.path
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from services.neo4j import get_neo4j_driver
 
 def validate_graph():
