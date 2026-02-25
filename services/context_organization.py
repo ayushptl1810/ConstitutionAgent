@@ -64,121 +64,77 @@ class ContextOrganizationService:
                     return {}
         return {}
 
-    def filter_content(self, query: str, chunks: list, graph_data: list) -> tuple:
-        """Step 1: Filter irrelevant content using a cheap prompt."""
-        candidates_map = {}
-        prompt_lines = []
-        
-        # 1. Chunk Candidates
-        for i, c in enumerate(chunks):
-            cid = f"C{i}"
-            # Metadata implies topic
-            meta = c.get("metadata", {})
-            ref = f"{meta.get('article_number', '')} {meta.get('amendment_title', '')}"
-            text = (c.get("text") or "")[:300].replace("\n", " ")
-            prompt_lines.append(f"[{cid}] [Text] Source: {ref} | Content: {text}...")
-            candidates_map[cid] = c
-
-        # 2. Graph Candidates
-        for i, g in enumerate(graph_data):
-            gid = f"G{i}"
-            # Graph relationships are compact
-            rel = f"{g.get('source_year', '')} {g.get('relation', '')} {g.get('details', '')}"
-            prompt_lines.append(f"[{gid}] [Graph] {rel}")
-            candidates_map[gid] = g
-            
-        candidates_block = "\n".join(prompt_lines[:50]) # Max 50 candidates
-        
-        prompt = f"""
-        Query: "{query}"
-        
-        Select the Information IDs (e.g. ["C0", "G2"]) that are MOST relevant to answering this query.
-        Ignore irrelevant or repetitive info.
-        
-        Candidates:
-        {candidates_block}
-        
-        Return JSON: {{ "selected_ids": ["C0", ...] }}
-        """
-
-        result = self._get_json_response(prompt)
-        sel = result.get("selected_ids", [])
-        
-        # Fallback if nothing selected (or error)
-        if not sel:
-            # If error, return subset
-            return chunks, graph_data # Return ALL to be safe? Or failing filtering is fine.
-            
-        final_chunks = [candidates_map[mid] for mid in sel if mid.startswith("C") and mid in candidates_map]
-        final_graph = [candidates_map[mid] for mid in sel if mid.startswith("G") and mid in candidates_map]
-        
-        if not final_chunks and not final_graph:
-            return chunks, graph_data
-            
-        return final_chunks, final_graph
-
     def organize_context(self, query: str, chunks: list, graph_data: list = None) -> dict:
-        # Step 1: Filter ONLY Text Chunks (Graph Data is always relevant)
-        filtered_chunks, _ = self.filter_content(query, chunks, [])
+        # Deterministic Organization (No LLM)
         
-        # Step 2: Structure (Reduced Context)
-        # Aggressive Sanitization for Final Layer
-        sanitized_chunks = []
-        for c in filtered_chunks:
-            text_preview = (c.get("text") or "")[:1500] 
-            source_meta = c.get("metadata", {})
-            clean_chunk = {
-                "text": text_preview,
-                "ref": f"{source_meta.get('article_number', '?')} (Amd {source_meta.get('amendment_number', '?')})"
-            }
-            sanitized_chunks.append(clean_chunk)
+        # 1. Determine the latest year for each article to flag [CURRENT ACTIVE LAW]
+        latest_year_per_article = {}
+        for c in chunks:
+            article = c.get("metadata", {}).get("article_number")
+            year = c.get("metadata", {}).get("year", 0) or 0
+            if article:
+                if article not in latest_year_per_article or year > latest_year_per_article[article]:
+                    latest_year_per_article[article] = year
 
-        chunks_json = json.dumps(sanitized_chunks, indent=2)
-        # Pass ALL graph data directly
-        graph_json = json.dumps(graph_data or [], indent=2)
-        
-        prompt = f"""
-You are a context organizer for constitutional law. Format the provided Context for the Answer Engine.
+        # 2. Identify Repealed or Deleted Articles from Graph Data
+        repealed_articles = {}
+        if graph_data:
+            for edge in graph_data:
+                rel = edge.get("relationship", "") or edge.get("change_type", "")
+                if rel in ["DELETES_CLAUSE", "REPEALS", "DELETES"]:
+                    target = str(edge.get("target_id", "")) or str(edge.get("related_article", ""))
+                    amd = edge.get("amendment", "Unknown")
+                    if target:
+                        repealed_articles[target] = amd
 
-QUERY: {query}
-
-FILTERED CONTEXT CHUNKS:
-{chunks_json}
-
-FILTERED GRAPH KNOWLEDGE:
-{graph_json}
-
-Your task:
-1. Organize data CHRONOLOGICALLY by year.
-2. Group by ARTICLE.
-3. Identify RELATIONSHIPS and CRITICAL CLAUSES irrelevant to the query.
-
-CRITICAL ATTRIBUTION RULE:
-- Check if the QUERY asks for a specific Amendment (e.g. "44th Amendment").
-- If YES, you MUST EXCLUDE any chunks or graph nodes that belong to a DIFFERENT Amendment.
-- Do NOT merge facts from different amendments.
-
-CRITICAL CONTENT RULE:
-- Check GRAPH DATA for **Indirect/Contextual Changes** (e.g. modifications to Article 358/359 that suspend/restrict Article 19).
-- IF FOUND, YOU **MUST** INCLUDE THEM in the `context_block`.
-- **PRESERVE EXACT WORDING**: Maintain exact phrases showing "Scope Expansion" (e.g. "ALL Directive Principles") and "Structural Shifts" (e.g. "Primacy of Part IV over Part III"). Do NOT summarize these specific details away.
-- Use explicit terms like "Expanded scope to ALL cases" or "Established Primacy".
-
-Output structure in JSON:
-{{
-  "temporal_narrative": [ {{ "year": ..., "content": "..." }} ],
-  "article_hierarchy": {{ "Article 19": {{ ... }} }},
-  "context_block": "Comprehensive, clean narrative for the LLM to write the final answer. MUST include specific details like 'ALL Directive Principles'.",
-  "critical_clauses": []
-}}
-        """
-
-        result = self._get_json_response(prompt)
-        
-        if not result or not result.get("context_block"):
-             return {
-                "context_block": "\n\n".join([c.get('text', '') for c in sanitized_chunks] + [json.dumps(graph_data or [])]),
-                "error": "Failed to organize context"
-            }
+        # 3. Sort chunks by Article, then Year for chronological flow
+        def get_sort_key(c):
+            meta = c.get("metadata", {})
+            return (str(meta.get("article_number", "0")), meta.get("year", 0) or 0)
             
-        return result
+        sorted_chunks = sorted(chunks, key=get_sort_key)
+        
+        # 4. Format Chunks for Context
+        formatted_chunks = []
+        for c in sorted_chunks:
+            meta = c.get("metadata", {})
+            article = str(meta.get("article_number", "?"))
+            year = meta.get("year", 0) or 0
+            
+            # Clean up useless metadata to save tokens
+            meta.pop("source_file", None)
+            
+            status_flag = ""
+            
+            # Check Graph to see if this article was explicitly repealed
+            is_repealed = False
+            for target_id, amd_num in repealed_articles.items():
+                if article == target_id or article.startswith(target_id + "(") or target_id.startswith(article + "("):
+                    status_flag = f" [REPEALED/DELETED BY AMD {amd_num}]"
+                    is_repealed = True
+                    break
+            
+            # If not repealed, check if it's the latest version
+            if not is_repealed and article in latest_year_per_article and year == latest_year_per_article.get(article):
+                status_flag = " [CURRENT ACTIVE LAW]"
+                
+            ref = f"Article {article} (Amd {meta.get('amendment_number', 'Original')}, Year {year}){status_flag}"
+            formatted_chunks.append({
+                "source": ref,
+                "content": c.get("text", "")[:2000] # Cap text length
+            })
+
+        # 3. Format Graph Data
+        # We pass it raw but ensure it's clean
+        clean_graph = []
+        if graph_data:
+            clean_graph = graph_data
+
+        return {
+            "organized_chunks": formatted_chunks,
+            "graph_data": clean_graph,
+            "meta_info": {
+                "total_chunks": len(chunks),
+                "strategy": "Deterministic Chronological"
+            }
+        }

@@ -10,7 +10,7 @@ class QueryDecomposerService:
         if settings.GROQ_API_KEY:
             self.provider = "groq"
             self.client = Groq(api_key=settings.GROQ_API_KEY)
-            self.model_name = settings.GROQ_MODEL
+            self.model_name = getattr(settings, 'GROQ_FAST_MODEL', settings.GROQ_MODEL)
             print(f"QueryDecomposerService initialized with Groq model: {self.model_name}")
         else:
             raise ValueError("GROQ_API_KEY is not set.")

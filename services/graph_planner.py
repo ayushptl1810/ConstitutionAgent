@@ -7,7 +7,7 @@ class GraphPlannerService:
         if not settings.GROQ_API_KEY:
             raise ValueError("GROQ_API_KEY is not set.")
         self.client = Groq(api_key=settings.GROQ_API_KEY)
-        self.model = settings.GROQ_MODEL or "llama-3.3-70b-versatile"
+        self.model = getattr(settings, 'GROQ_FAST_MODEL', settings.GROQ_MODEL)
 
     def _get_json_response(self, prompt: str) -> dict:
         """Robust method to get JSON response, handling API errors and Markdown"""
@@ -101,12 +101,7 @@ RETURN FORMAT (JSON ONLY):
     "MATCH ... RETURN ...", 
     "MATCH ... RETURN ...",
     "MATCH ... RETURN ..."
-  ],
-  "qdrant_scope": {{
-    "article_numbers": ["19"],
-    "amendment_ids": [44],
-    "include_amendments": true
-  }}
+  ]
 }}
         """
 

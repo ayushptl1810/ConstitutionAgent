@@ -94,7 +94,11 @@ class ConstitutionWorkflow:
             chunk_data = [c["full_chunk"] for c in state["retrieved_chunks"] if "full_chunk" in c]
             if not chunk_data: chunk_data = raw_chunks[:10] # Fallback
             
-            state["context_data"] = self.context_organizer.organize_context(chunk_data)
+            state["context_data"] = self.context_organizer.organize_context(
+                query, 
+                chunk_data, 
+                state["graph_results"]
+            )
 
             # 5. REASON
             state["trace"].append("Agent 5: Legal Reasoning")

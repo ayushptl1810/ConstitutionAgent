@@ -28,6 +28,7 @@ class Settings(BaseSettings):
     # Groq Settings
     GROQ_API_KEY: str | None = None
     GROQ_MODEL: str = "qwen/qwen3-32b"
+    GROQ_FAST_MODEL: str = "llama-3.1-8b-instant"
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 

@@ -19,39 +19,34 @@ class HybridRetrievalService:
 
     def coordinate_retrieval(self, query: str, graph_results: list, sample_chunks: list) -> dict:
         
-        # 1. Coordinate using LLM (Strategy Planning)
-        graph_summary = json.dumps(graph_results[:10], indent=2) 
-        sample_chunk_summary = json.dumps(sample_chunks[:5], indent=2)
+        # 1. Coordinate using Deterministic Logic (No LLM)
+        # Extract entities directly from graph results
+        graph_identified_articles = set()
+        graph_identified_amendments = set()
+        
+        for res in graph_results:
+            # Common keys from our Cypher queries
+            if res.get("target_id"): graph_identified_articles.add(str(res["target_id"]))
+            if res.get("via_article"): graph_identified_articles.add(str(res["via_article"]))
+            if res.get("related_article"): graph_identified_articles.add(str(res["related_article"]))
+            if res.get("amendment"): graph_identified_amendments.add(res["amendment"])
 
-        prompt = f"""
-You are a hybrid retriever coordinator. Analyze the query to guide reranking.
+        graph_identified_articles = list(graph_identified_articles)
+        graph_identified_amendments = list(graph_identified_amendments)
 
-1. GRAPH RESULTS: {graph_summary}
-2. ORIGINAL QUERY: {query}
+        # Determine Strategy
+        if graph_results and sample_chunks:
+            retrieval_strategy = "hybrid" # We have both
+        elif graph_results:
+            retrieval_strategy = "graph_first"
+        else:
+            retrieval_strategy = "semantic_first"
 
-Task: Return strategy JSON.
-{{
-  "retrieval_strategy": "graph_first|hybrid|semantic_first",
-  "graph_identified_articles": [list of articles from Neo4j],
-  "graph_identified_amendments": [list of amendments from Neo4j in graph results],
-  "semantic_search_query": "reworded query"
-}}
-        """
-
-        try:
-            chat_completion = self.client.chat.completions.create(
-                messages=[
-                    {"role": "system", "content": "You are a helpful assistant that outputs JSON."},
-                    {"role": "user", "content": prompt}
-                ],
-                model=self.model_name,
-                temperature=0,
-                response_format={"type": "json_object"}
-            )
-            result_text = chat_completion.choices[0].message.content
-            llm_plan = json.loads(result_text.strip())
-        except Exception:
-            llm_plan = {"retrieval_strategy": "hybrid", "graph_identified_articles": [], "graph_identified_amendments": []}
+        llm_plan = {
+            "retrieval_strategy": retrieval_strategy,
+            "graph_identified_articles": graph_identified_articles,
+            "graph_identified_amendments": graph_identified_amendments
+        }
 
         # 2. PERFORM RERANKING
         reranked_chunks = []
@@ -144,7 +139,7 @@ Task: Return strategy JSON.
             "reranking_applied": True,
             "reranker_model": "BAAI/bge-reranker-base",
             "chunk_rerank_details": [{k:v for k,v in c.items() if k != "full_chunk"} for c in selected_chunks],
-            "final_selected_chunks": selected_chunks, 
+            "final_selected_chunks": [c['full_chunk'] for c in selected_chunks], 
             "total_chunks_selected": len(selected_chunks),
             "filtering_reason": filtering_reason
         }

@@ -1,4 +1,5 @@
 from typing import TypedDict, Annotated, List, Dict, Any, Union
+import operator
 from langgraph.graph import StateGraph, END
 import time
 import json
@@ -34,7 +35,8 @@ class AgentState(TypedDict):
     
     # Metadata
     retry_count: int
-    trace: List[str]
+    trace: Annotated[List[str], operator.add]
+    raw_chunks: List[Dict[str, Any]]
 
 # 2. Define Services Wrapper (Singleton access would be better, but init here is fine for now)
 # Ideally these should be initialized once outside and passed in, but we'll init inside the nodes or globally.
@@ -60,8 +62,12 @@ def node_classify(state: AgentState) -> AgentState:
     print(f"DEBUG: Classification: {json.dumps(classification, indent=2)}")
     return {
         "classification": classification,
-        "intent": classification.get("intent", "unknown"),
-        "trace": state.get("trace", []) + ["Classify"]
+        "qdrant_scope": {
+             "article_numbers": classification.get("entities", {}).get("articles", []),
+             "amendment_ids": classification.get("entities", {}).get("amendments", []),
+             "include_amendments": True
+        },
+        "trace": ["Classify"]
     }
 
 def node_plan_graph(state: AgentState) -> AgentState:
@@ -78,60 +84,57 @@ def node_plan_graph(state: AgentState) -> AgentState:
     
     plan = services.planner.generate_plan(classification)
     
-    # Execute Neo4j Traversal
+    # Execute Neo4j Traversal Helper
+    def execute_queries(query_list):
+        res_list = []
+        with services.neo4j.session() as session:
+            for idx, q in enumerate(query_list, 1):
+                if "DELETE" in q or "DETACH" in q: continue
+                try:
+                    res = session.run(q)
+                    data = [r.data() for r in res]
+                    res_list.extend(data)
+                except Exception as e:
+                    print(f"Neo4j Error on Query {idx}: {e}")
+        return res_list
+
     queries = plan.get("cypher_queries", [])
+    print(f"DEBUG: Generated Cypher Queries ({len(queries)}): {json.dumps(queries, indent=2)}")
     
-    # Add fallback queries if retrying and list is short
-    if retry_count > 0 and len(queries) < 3:
-        # Example fallback: Just match ANY amendment modifying the articles
+    print(f"DEBUG: About to execute {len(queries)} explicit queries")
+    results = execute_queries(queries)
+    
+    # EAGER FALLBACK: If explicit queries fail, run fallbacks immediately in the same step
+    if not results:
+        print("DEBUG: 0 results from initial queries. Running eager fallbacks.")
+        fallback_queries = []
         articles = classification.get("entities", {}).get("articles", [])
-        
-        # Ensure articles is a list
         if isinstance(articles, str):
             articles = [articles]
             
         for art in articles:
-            queries.append(f"""
+            fallback_queries.append(f"""
                 MATCH (am:Amendment)-[r]->(a:Article {{number: '{art}'}})
                 RETURN am.number as amendment, r.details as modification, type(r) as relationship, '{art}' as target_id
                 LIMIT 50
             """)
-        
-    # Fallback 2: If we have Amendments but NO Articles, show what the Amendment did
-    amendments = classification.get("entities", {}).get("amendments", [])
-    if retry_count > 0 and not classification.get("entities", {}).get("articles") and amendments:
-        for am in amendments:
-            # SANITIZE: ensure amendment is integer
-            am_clean = str(am)
-            if not am_clean.isdigit():
-                import re
-                am_clean = re.sub(r'\D', '', am_clean)
             
-            if am_clean:
-                queries.append(f"""
-                    MATCH (am:Amendment {{number: {am_clean}}})-[r]->(target)
-                    RETURN am.number as amendment, type(r) as relationship, r.details as modification, target.id as target_node
-                    LIMIT 50
-                """)
-    
-    print(f"DEBUG: Generated Cypher Queries ({len(queries)}): {json.dumps(queries, indent=2)}")
-    
-    results = []
-    
-    print(f"DEBUG: About to execute {len(queries)} queries")
-    with services.neo4j.session() as session:
-        for i, q in enumerate(queries, 1):
-            if "DELETE" in q or "DETACH" in q: continue
-            try:
-                print(f"DEBUG: Executing Query {i}: {q}")
-                res = session.run(q)
-                data = [r.data() for r in res]
-                results.extend(data)
-                print(f"DEBUG: Query {i} result count: {len(data)}")
-                if data:
-                    print(f"DEBUG: Sample rows from Query {i}: {json.dumps(data[:2], indent=2, default=str)}")
-            except Exception as e:
-                print(f"Neo4j Error on Query {i}: {e}")
+        amendments = classification.get("entities", {}).get("amendments", [])
+        if not articles and amendments:
+            for am in amendments:
+                am_clean = str(am)
+                if not am_clean.isdigit():
+                    import re; am_clean = re.sub(r'\D', '', am_clean)
+                if am_clean:
+                    fallback_queries.append(f"""
+                        MATCH (am:Amendment {{number: {am_clean}}})-[r]->(target)
+                        RETURN am.number as amendment, type(r) as relationship, r.details as modification, target.id as target_node
+                        LIMIT 50
+                    """)
+                    
+        if fallback_queries:
+            print(f"DEBUG: Executing {len(fallback_queries)} fallback queries")
+            results.extend(execute_queries(fallback_queries))
     
     print(f"DEBUG: Total Graph Results: {len(results)}")
     if results:
@@ -139,35 +142,35 @@ def node_plan_graph(state: AgentState) -> AgentState:
     
     return {
         "graph_plan": plan,
-        "qdrant_scope": plan.get("qdrant_scope", {}),
         "graph_results": results,
-        "trace": state["trace"] + ["GraphPlan"]
+        "trace": ["GraphPlan"]
     }
 
-
-def node_retrieve(state: AgentState) -> AgentState:
-    print(f"--- Node: Tree-Scoped Retrieve (Retry {state.get('retry_count', 0)}) ---")
+def node_fetch_vector(state: AgentState) -> AgentState:
+    print(f"--- Node: Fetch Vector (Parallel) ---")
     query = state["query"]
     scope = state.get("qdrant_scope", {})
     
-    # If retrying, maybe slightly broaden scope or just rely on re-ranking
-    # For now, we trust the Tree Router.
-    
-    # Use expected_chunks from plan as limit, default to 15
-    limit = state.get("graph_plan", {}).get("expected_chunks", 12)
+    limit = state.get("graph_plan", {}).get("expected_chunks", 5)
     if state.get("retry_count", 0) > 0:
-        limit += 5 # Fetch a bit more on retry
+        limit += 5 
     
     print(f"Executing Scoped Search with Scope: {scope}")
     raw_chunks = services.vector_search.search(query, scope=scope, limit=limit)
     
-    print(f"DEBUG: Raw Chunks from Vector Search: {len(raw_chunks)}")
+    print(f"DEBUG: Vector Search fetched {len(raw_chunks)} chunks")
     
-    # We still use the Coordinator to re-rank/filter the scoped chunks based on exact query alignment
+    return {
+        "raw_chunks": raw_chunks,
+        "trace": ["FetchVector"]
+    }
+
+def node_coordinate(state: AgentState) -> AgentState:
+    print("--- Node: Coordinate (Reranking) ---")
     retrieval_output = services.retriever.coordinate_retrieval(
         state["query"], 
-        state["graph_results"],
-        raw_chunks
+        state.get("graph_results", []),
+        state.get("raw_chunks", [])
     )
     
     final_chunks = retrieval_output.get("final_selected_chunks", [])
@@ -175,7 +178,7 @@ def node_retrieve(state: AgentState) -> AgentState:
     
     return {
         "retrieved_chunks": final_chunks,
-        "trace": state["trace"] + ["Retrieve"]
+        "trace": ["Coordinate"]
     }
 
 def node_organize(state: AgentState) -> AgentState:
@@ -195,7 +198,7 @@ def node_organize(state: AgentState) -> AgentState:
         
     return {
         "context_data": context,
-        "trace": state["trace"] + ["Organize"]
+        "trace": ["Organize"]
     }
 
 def node_reason(state: AgentState) -> AgentState:
@@ -207,7 +210,7 @@ def node_reason(state: AgentState) -> AgentState:
     
     return {
         "draft_answer": answer,
-        "trace": state["trace"] + ["Reason"]
+        "trace": ["Reason"]
     }
 
 def node_validate(state: AgentState) -> AgentState:
@@ -230,33 +233,7 @@ def node_validate(state: AgentState) -> AgentState:
     print(f"  - Multi-hop changes: {'✓' if has_multihop else '✗'}")
     print(f"  - Related article changes: {'✓' if has_related else '✗'}")
     
-    # HARD CHECK: If graph data is incomplete, force retry BEFORE asking QA
-    # Only force retry if we haven't already retried (to avoid infinite loops)
-
-    if queries_with_data < 2 and retry_count < 2:
-        print(f"⚠️ Graph data incomplete ({queries_with_data}/3). Forcing re-retrieval.")
-        forced_critique = {
-            "validation_results": {
-                "all_amendments_covered": False,
-                "graph_data_fully_used": False
-            },
-            "quality_issues": [
-                f"Graph retrieval incomplete: only {queries_with_data}/3 query patterns returned data",
-                "Multi-hop changes: MISSING" if not has_multihop else "",
-                "Related article changes: MISSING" if not has_related else ""
-            ],
-            "refinement_needed": True,
-            "retry_type": "retrieve",
-            "quality_grade": "REFINE",
-            "final_confidence": 0.3
-        }
-        # Clean empty strings from issues
-        forced_critique["quality_issues"] = [q for q in forced_critique["quality_issues"] if q]
-        print(f"DEBUG: Forced critique (graph incomplete): {json.dumps(forced_critique, indent=2)}")
-        return {
-            "critique": forced_critique,
-            "trace": state["trace"] + ["Validate (graph incomplete → forced retry)"]
-        }
+    # We delegate full judgment of context completeness to the QA LLM instead of a hard-coded check.
     
     # Run LLM-based validation with BOTH graph and vector data
     critique = services.qa.validate_answer(
@@ -269,7 +246,7 @@ def node_validate(state: AgentState) -> AgentState:
     
     return {
         "critique": critique,
-        "trace": state["trace"] + ["Validate"]
+        "trace": ["Validate"]
     }
 
 # 4. Define Conditional Logic
@@ -308,7 +285,8 @@ workflow = StateGraph(AgentState)
 
 workflow.add_node("classify", node_classify)
 workflow.add_node("graph_plan", node_plan_graph)
-workflow.add_node("retrieve", node_retrieve)
+workflow.add_node("fetch_vector", node_fetch_vector)
+workflow.add_node("coordinate", node_coordinate)
 workflow.add_node("organize", node_organize)
 workflow.add_node("reason", node_reason)
 workflow.add_node("validate", node_validate)
@@ -316,9 +294,16 @@ workflow.add_node("update_retry", lambda x: {"retry_count": x["retry_count"] + 1
 
 # Edges
 workflow.set_entry_point("classify")
+
+# Parallel Fan-Out
 workflow.add_edge("classify", "graph_plan")
-workflow.add_edge("graph_plan", "retrieve")
-workflow.add_edge("retrieve", "organize")
+workflow.add_edge("classify", "fetch_vector")
+
+# Fan-In to Coordinate
+workflow.add_edge("graph_plan", "coordinate")
+workflow.add_edge("fetch_vector", "coordinate")
+
+workflow.add_edge("coordinate", "organize")
 workflow.add_edge("organize", "reason")
 workflow.add_edge("reason", "validate")
 
@@ -331,7 +316,11 @@ workflow.add_conditional_edges(
         "end": END
     }
 )
-workflow.add_edge("update_retry", "graph_plan")
+# If we retry retrieval, we need to go back to classification to get scope? 
+# No, classification is mostly static, but we can jump to graph_plan (and we need to also trigger fetch_vector!).
+# To trigger both on retry, it's safer to jump back to classify, OR have an intermediate dispatch node.
+# Let's just go back to classify for a clean full re-retrieval.
+workflow.add_edge("update_retry", "classify")
 
 # Compile
 app = workflow.compile()
