@@ -1,6 +1,5 @@
-.env
-qdrant_storage/
+.venv
 __pycache__
-extracted_data
-neo4j_data
 .DS_Store
+neo4j_data
+qdrant_storage

@@ -33,17 +33,18 @@ VECTOR CONTEXT (Qdrant chunks):
 Your task:
 1. Check: Did answer cover RELEVANT amendments identified by graph? (Ignore unrelated data)
 2. Check: Is current law explained clearly?
-3. Check: Are all sources cited properly?
+3. Check: Are all sources cited properly and identically match the narrative text?
 4. Check: Any missing key articles?
-5. Check: Are citations accurate?
-6. **Check: Graph Data Coverage** - Examine the graph results for THREE types of data:
+5. **Check: Amendment Years** - Ensure the year assigned to an amendment EXACTLY matches the source data (graph or vector context). Penalize any hallucinated or unprovided years.
+6. **Check: Citations Accuracy** - Ensure that the cited `sources` actually support the claim and don't contradict the generated answer.
+7. **Check: Graph Data Coverage** - Examine the graph results for THREE types of data:
    - **Direct Changes**: Entries with "target_id", "relationship", "details" fields (direct modifications to the article)
    - **Multi-Hop Changes**: Entries with "via_article", "modification", "effect" fields (changes to OTHER articles that impact the target)
    - **Related Article Changes**: Entries with "related_article", "change_type", "impact_on_target" fields (constitutional provisions affecting the target)
    
    For each type present in graph results, verify the answer mentions it IF IT IS RELEVANT to the user's query. Do NOT flag issues for omitting irrelevant graph nodes (e.g. general history when asking about a specific amendment).
    
-7. Estimate FINAL CONFIDENCE
+8. Estimate FINAL CONFIDENCE
 
 Return ONLY valid JSON:
 

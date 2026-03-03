@@ -1,7 +1,7 @@
 import os
 import subprocess
 import time
-from qdrant_client import QdrantClient
+from neo4j import GraphDatabase, Driver
 from utils.config import settings
 
 def is_container_running(container_name: str) -> bool:
@@ -30,10 +30,10 @@ def is_container_exists(container_name: str) -> bool:
     except subprocess.CalledProcessError:
         return False
 
-def start_qdrant_docker():
-    """Starts the Qdrant docker container as a subprocess."""
-    container_name = settings.QDRANT_CONTAINER_NAME
-    print(f"Checking for Qdrant container '{container_name}'...")
+def start_neo4j_docker():
+    """Starts the Neo4j docker container as a subprocess."""
+    container_name = settings.NEO4J_CONTAINER_NAME
+    print(f"Checking for Neo4j container '{container_name}'...")
     
     if is_container_running(container_name):
         print(f"Container '{container_name}' is already running.")
@@ -43,48 +43,52 @@ def start_qdrant_docker():
         print(f"Container '{container_name}' exists but is stopped. Starting it...")
         subprocess.run(["docker", "start", container_name], check=True)
     else:
-        print(f"Container '{container_name}' does not exist. Creating and starting...")
-        # Create storage directory if it doesn't exist
-        # We go up one level from services to root
-        root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        storage_path = os.path.join(root_dir, "qdrant_storage")
+        # We go up two levels from services to repository root
+        root_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        storage_path = os.path.join(root_dir, "neo4j_data")
         os.makedirs(storage_path, exist_ok=True)
         
         # Run new container
-        # -d: Detached mode
-        # -p: Map ports
-        # -v: Mount local directory for persistence
         subprocess.run([
             "docker", "run", "-d",
             "--name", container_name,
-            "-p", f"{settings.QDRANT_PORT}:{settings.QDRANT_PORT}",
-            "-v", f"{storage_path}:/qdrant/storage",
-            settings.QDRANT_DOCKER_IMAGE
+            "-p", f"{settings.NEO4J_HTTP_PORT}:7474",
+            "-p", f"{settings.NEO4J_BOLT_PORT}:7687",
+            "-v", f"{storage_path}:/data",
+            "-e", f"NEO4J_AUTH={settings.NEO4J_USER}/{settings.NEO4J_PASSWORD}",
+            settings.NEO4J_DOCKER_IMAGE
         ], check=True)
     
-    # Wait for Qdrant to be ready
-    print("Waiting for Qdrant to accept connections...")
-    client = QdrantClient(host=settings.QDRANT_HOST, port=settings.QDRANT_PORT)
-    for _ in range(30):  # Wait up to 30 seconds
+    # Wait for Neo4j to be ready
+    print("Waiting for Neo4j to accept connections (this can take 15-30s)...")
+    uri = f"bolt://{settings.NEO4J_HOST}:{settings.NEO4J_BOLT_PORT}"
+    auth = (settings.NEO4J_USER, settings.NEO4J_PASSWORD)
+    
+    for i in range(45):  # Wait up to 45 seconds
         try:
-            client.get_collections()
-            print("Qdrant is ready!")
-            return
+            with GraphDatabase.driver(uri, auth=auth) as driver:
+                driver.verify_connectivity()
+                print("Neo4j is ready!")
+                return
         except Exception:
             time.sleep(1)
+            if i % 5 == 0:
+                print("Waiting for Neo4j...")
     
-    print("Warning: Qdrant might not be ready yet.")
+    print("Warning: Neo4j might not be ready yet.")
 
-def stop_qdrant_docker():
-    """Stops the Qdrant docker container."""
-    container_name = settings.QDRANT_CONTAINER_NAME
-    print(f"Stopping Qdrant container '{container_name}'...")
+def stop_neo4j_docker():
+    """Stops the Neo4j docker container."""
+    container_name = settings.NEO4J_CONTAINER_NAME
+    print(f"Stopping Neo4j container '{container_name}'...")
     try:
         subprocess.run(["docker", "stop", container_name], check=True)
-        print("Qdrant container stopped.")
+        print("Neo4j container stopped.")
     except subprocess.CalledProcessError as e:
         print(f"Error stopping container: {e}")
 
-def get_qdrant_client() -> QdrantClient:
-    """Returns a Qdrant client instance."""
-    return QdrantClient(host=settings.QDRANT_HOST, port=settings.QDRANT_PORT)
+def get_neo4j_driver() -> Driver:
+    """Returns a Neo4j driver instance."""
+    uri = f"bolt://{settings.NEO4J_HOST}:{settings.NEO4J_BOLT_PORT}"
+    auth = (settings.NEO4J_USER, settings.NEO4J_PASSWORD)
+    return GraphDatabase.driver(uri, auth=auth)
