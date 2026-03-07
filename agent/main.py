@@ -1,9 +1,10 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, List
 from contextlib import asynccontextmanager
 from services.qdrant import start_qdrant_docker, stop_qdrant_docker, get_qdrant_client
-from services.neo4j import start_neo4j_docker, stop_neo4j_docker
+from services.neo4j import start_neo4j_docker, stop_neo4j_docker, get_neo4j_driver
 from utils.config import settings
 # Import the LangGraph app
 from core.graph_workflow import app as graph_app
@@ -28,6 +29,22 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
+# Add CORS Middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # For development; in production, use specific origins like ["http://localhost:5173"]
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Global Cache for Static/Slow Data
+CACHE = {
+    "graph_explore": None,
+    "stats": None,
+    "timeline": None
+}
+
 class SearchRequest(BaseModel):
     query: str
     limit: int = 5
@@ -47,6 +64,16 @@ def health_check():
     except Exception as e:
         health_status["qdrant"] = str(e)
         health_status["status"] = "unhealthy"
+        
+    try:
+        driver = get_neo4j_driver()
+        with driver.session() as session:
+            session.run("RETURN 1")
+        health_status["neo4j"] = "connected"
+    except Exception as e:
+        health_status["neo4j"] = str(e)
+        health_status["status"] = "unhealthy"
+        
     return health_status
 
 @app.post("/search")
@@ -64,8 +91,129 @@ async def search_amendments(request: SearchRequest):
             "confidence": result["critique"].get("final_confidence"),
             "sources": result["draft_answer"].get("sources"),
             "quality_grade": result["critique"].get("quality_grade"),
-            "execution_trace": result["trace"]
+            "execution_trace": result["trace"],
+            # PASS RAW DATA FOR UI HIGHLIGHTING
+            "graph_nodes": result.get("graph_results", []),
+            "vector_chunks": [
+                {"id": c["id"], "text": c["text"], "metadata": c["metadata"]} 
+                for c in result.get("retrieved_chunks", [])
+            ]
         }
     except Exception as e:
         print(f"Graph execution error: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/graph/explore")
+def get_graph_exploration(limit: int = 1000):
+    """Returns a subset of nodes and edges for the 3D visualization. Result is cached."""
+    global CACHE
+    if CACHE["graph_explore"]:
+        return CACHE["graph_explore"]
+
+    driver = get_neo4j_driver()
+    nodes = []
+    links = []
+    
+    query = f"""
+    MATCH (n)-[r]->(m)
+    RETURN 
+        id(n) as source_id, labels(n)[0] as source_label, n.number as source_num, n.id as source_name, toInteger(n.year) as source_year,
+        type(r) as rel_type,
+        id(m) as target_id, labels(m)[0] as target_label, m.number as target_num, m.id as target_name, toInteger(m.year) as target_year
+    LIMIT {limit}
+    """
+    
+    try:
+        with driver.session() as session:
+            result = session.run(query)
+            seen_nodes = set()
+            
+            for record in result:
+                # Process Source Node
+                s_id = str(record["source_id"])
+                if s_id not in seen_nodes:
+                    nodes.append({
+                        "id": s_id,
+                        "label": record["source_label"],
+                        "name": record["source_num"] or record["source_name"] or s_id,
+                        "type": record["source_label"],
+                        "year": record["source_year"]
+                    })
+                    seen_nodes.add(s_id)
+                
+                # Process Target Node
+                t_id = str(record["target_id"])
+                if t_id not in seen_nodes:
+                    nodes.append({
+                        "id": t_id,
+                        "label": record["target_label"],
+                        "name": record["target_num"] or record["target_name"] or t_id,
+                        "type": record["target_label"],
+                        "year": record["target_year"]
+                    })
+                    seen_nodes.add(t_id)
+                
+                # Process Link
+                links.append({
+                    "source": s_id,
+                    "target": t_id,
+                    "type": record["rel_type"]
+                })
+        
+        result_data = {"nodes": nodes, "links": links}
+        CACHE["graph_explore"] = result_data
+        return result_data
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Neo4j Error: {str(e)}")
+
+@app.get("/stats")
+def get_stats():
+    """Returns database statistics for the dashboard. Result is cached."""
+    global CACHE
+    if CACHE["stats"]:
+        return CACHE["stats"]
+
+    driver = get_neo4j_driver()
+    stats = {}
+    try:
+        with driver.session() as session:
+            # Counts
+            res = session.run("MATCH (a:Article) RETURN count(a) as articles")
+            stats["articles"] = res.single()["articles"]
+            
+            res = session.run("MATCH (am:Amendment) RETURN count(am) as amendments")
+            stats["amendments"] = res.single()["amendments"]
+            
+            res = session.run("MATCH (c:Clause) RETURN count(c) as clauses")
+            stats["clauses"] = res.single()["clauses"]
+            
+            # Relationships count
+            res = session.run("MATCH ()-[r]->() RETURN count(r) as connections")
+            stats["total_connections"] = res.single()["connections"]
+            
+        CACHE["stats"] = stats
+        return stats
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/timeline")
+def get_timeline():
+    """Returns amendment activity by year. Result is cached."""
+    global CACHE
+    if CACHE["timeline"]:
+        return CACHE["timeline"]
+
+    driver = get_neo4j_driver()
+    try:
+        with driver.session() as session:
+            res = session.run("""
+                MATCH (am:Amendment)
+                WHERE am.year IS NOT NULL
+                RETURN am.year as year, count(am) as count
+                ORDER BY year ASC
+            """)
+            data = [record.data() for record in res]
+            CACHE["timeline"] = data
+            return data
+    except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

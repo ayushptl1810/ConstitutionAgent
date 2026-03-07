@@ -1,1 +1,46 @@
 @import "tailwindcss";
+
+@theme {
+  --color-onyx: #0a0a0a;
+  --color-charcoal: #121212;
+  --color-gold: #d4af37;
+  --color-gold-bright: #f4d03f;
+  --color-cyan: #00f2ff;
+  --color-glass: rgba(20, 20, 20, 0.7);
+}
+
+@layer base {
+  body {
+    @apply bg-[#0a0a0a] text-gray-200 overflow-hidden;
+    font-family: "Inter", sans-serif;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-black/40 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl;
+  }
+
+  .gold-glow {
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+  }
+
+  .cyan-glow {
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.4);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}

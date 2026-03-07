@@ -290,7 +290,6 @@ workflow.add_node("coordinate", node_coordinate)
 workflow.add_node("organize", node_organize)
 workflow.add_node("reason", node_reason)
 workflow.add_node("validate", node_validate)
-workflow.add_node("update_retry", lambda x: {"retry_count": x["retry_count"] + 1})
 
 # Edges
 workflow.set_entry_point("classify")
@@ -312,15 +311,17 @@ workflow.add_conditional_edges(
     should_continue,
     {
         "retry_retrieve": "update_retry",
-        "retry_reason": "reason",  # Go directly back to reason with same data
+        "retry_reason": "update_retry",  # Route both through update_retry to prevent infinite loops
         "end": END
     }
 )
-# If we retry retrieval, we need to go back to classification to get scope? 
-# No, classification is mostly static, but we can jump to graph_plan (and we need to also trigger fetch_vector!).
-# To trigger both on retry, it's safer to jump back to classify, OR have an intermediate dispatch node.
-# Let's just go back to classify for a clean full re-retrieval.
-workflow.add_edge("update_retry", "classify")
+
+def node_retry_dispatcher(state: AgentState) -> str:
+    critique = state.get("critique", {})
+    return "reason" if critique.get("retry_type") == "reason" else "classify"
+
+workflow.add_node("update_retry", lambda x: {"retry_count": x["retry_count"] + 1})
+workflow.add_conditional_edges("update_retry", node_retry_dispatcher, {"reason": "reason", "classify": "classify"})
 
 # Compile
 app = workflow.compile()
