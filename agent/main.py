@@ -9,16 +9,24 @@ from utils.config import settings
 # Import the LangGraph app
 from core.graph_workflow import app as graph_app
 
+print("🚀 Nexus Lex Backend: Initializing...")
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup: Ensure containers are running
-    print("Starting Qdrant container...")
-    start_qdrant_docker()
-    print("Starting Neo4j container...")
-    start_neo4j_docker()
+    if settings.QDRANT_ENDPOINT:
+        print("📍 [STARTUP] Cloud Qdrant target detected.")
+    else:
+        print("⚠️ [STARTUP] No Qdrant endpoint found. Attempting local Docker lifecycle...")
+        start_qdrant_docker()
+        
+    if settings.NEO4J_URI:
+        print("📍 [STARTUP] Cloud Neo4j target detected.")
+    else:
+        print("⚠️ [STARTUP] No Neo4j URI found. Attempting local Docker lifecycle...")
+        start_neo4j_docker()
     
-    # Pre-loading models happens inside the services instantiated in graph_workflow
-    
+    print("✅ [STARTUP] Initialization sequence complete. App is live.")
     yield
     
     # Shutdown: Stop containers
