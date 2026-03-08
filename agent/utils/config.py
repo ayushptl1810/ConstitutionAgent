@@ -9,23 +9,25 @@ class Settings(BaseSettings):
     # Qdrant Settings
     QDRANT_HOST: str = "localhost"
     QDRANT_PORT: int = 6333
+    QDRANT_ENDPOINT: str | None = None
+    QDRANT_API_KEY: str | None = None
     QDRANT_DOCKER_IMAGE: str = "qdrant/qdrant"
     QDRANT_CONTAINER_NAME: str = "fastapi_qdrant_instance"
     QDRANT_COLLECTION_NAME: str = "constitution_amendments"
 
-    # Gemini Settings (captured from .env)
     # Neo4j Settings
     NEO4J_HOST: str = "localhost"
     NEO4J_HTTP_PORT: int = 7474
     NEO4J_BOLT_PORT: int = 7687
-    NEO4J_USER: str = "neo4j"
+    NEO4J_URI: str | None = None
+    NEO4J_USERNAME: str = "neo4j"
     NEO4J_PASSWORD: str = "password"
+    NEO4J_DATABASE: str = "neo4j"
     NEO4J_CONTAINER_NAME: str = "constitution_neo4j"
     NEO4J_DOCKER_IMAGE: str = "neo4j:latest"
-
-    GEMINI_API_KEY: str | None = None
-    GEMINI_API_MODEL: str | None = None
-
+    AURA_INSTANCEID: str | None = None
+    AURA_INSTANCENAME: str | None = None
+    
     # Groq Settings
     GROQ_API_KEY: str | None = None
     GROQ_MODEL: str = "qwen/qwen3-32b"

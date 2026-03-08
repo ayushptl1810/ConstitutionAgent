@@ -32,8 +32,11 @@ def is_container_exists(container_name: str) -> bool:
 
 def start_qdrant_docker():
     """Starts the Qdrant docker container as a subprocess."""
+    if settings.QDRANT_ENDPOINT:
+        print("📍 Cloud Qdrant endpoint detected. Skipping local Docker lifecycle.")
+        return
+
     container_name = settings.QDRANT_CONTAINER_NAME
-    print(f"Checking for Qdrant container '{container_name}'...")
     
     if is_container_running(container_name):
         print(f"Container '{container_name}' is already running.")
@@ -62,7 +65,7 @@ def start_qdrant_docker():
     
     # Wait for Qdrant to be ready
     print("Waiting for Qdrant to accept connections...")
-    client = QdrantClient(host=settings.QDRANT_HOST, port=settings.QDRANT_PORT)
+    client = get_qdrant_client()
     for _ in range(30):  # Wait up to 30 seconds
         try:
             client.get_collections()
@@ -75,8 +78,9 @@ def start_qdrant_docker():
 
 def stop_qdrant_docker():
     """Stops the Qdrant docker container."""
+    if settings.QDRANT_ENDPOINT:
+        return
     container_name = settings.QDRANT_CONTAINER_NAME
-    print(f"Stopping Qdrant container '{container_name}'...")
     try:
         subprocess.run(["docker", "stop", container_name], check=True)
         print("Qdrant container stopped.")
@@ -85,4 +89,6 @@ def stop_qdrant_docker():
 
 def get_qdrant_client() -> QdrantClient:
     """Returns a Qdrant client instance."""
+    if settings.QDRANT_ENDPOINT:
+        return QdrantClient(url=settings.QDRANT_ENDPOINT, api_key=settings.QDRANT_API_KEY)
     return QdrantClient(host=settings.QDRANT_HOST, port=settings.QDRANT_PORT)

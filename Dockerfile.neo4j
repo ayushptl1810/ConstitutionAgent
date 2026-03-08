@@ -1,0 +1,3 @@
+FROM neo4j:latest
+# Move your data into the image
+COPY ./neo4j_data_copy /data

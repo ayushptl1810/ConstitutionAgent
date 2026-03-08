@@ -32,8 +32,11 @@ def is_container_exists(container_name: str) -> bool:
 
 def start_neo4j_docker():
     """Starts the Neo4j docker container as a subprocess."""
+    if settings.NEO4J_URI:
+        print("📍 Cloud Neo4j URI detected. Skipping local Docker lifecycle.")
+        return
+
     container_name = settings.NEO4J_CONTAINER_NAME
-    print(f"Checking for Neo4j container '{container_name}'...")
     
     if is_container_running(container_name):
         print(f"Container '{container_name}' is already running.")
@@ -55,14 +58,14 @@ def start_neo4j_docker():
             "-p", f"{settings.NEO4J_HTTP_PORT}:7474",
             "-p", f"{settings.NEO4J_BOLT_PORT}:7687",
             "-v", f"{storage_path}:/data",
-            "-e", f"NEO4J_AUTH={settings.NEO4J_USER}/{settings.NEO4J_PASSWORD}",
+            "-e", f"NEO4J_AUTH={settings.NEO4J_USERNAME}/{settings.NEO4J_PASSWORD}",
             settings.NEO4J_DOCKER_IMAGE
         ], check=True)
     
     # Wait for Neo4j to be ready
     print("Waiting for Neo4j to accept connections (this can take 15-30s)...")
-    uri = f"bolt://{settings.NEO4J_HOST}:{settings.NEO4J_BOLT_PORT}"
-    auth = (settings.NEO4J_USER, settings.NEO4J_PASSWORD)
+    uri = settings.NEO4J_URI if settings.NEO4J_URI else f"bolt://{settings.NEO4J_HOST}:{settings.NEO4J_BOLT_PORT}"
+    auth = (settings.NEO4J_USERNAME, settings.NEO4J_PASSWORD)
     
     for i in range(45):  # Wait up to 45 seconds
         try:
@@ -79,8 +82,9 @@ def start_neo4j_docker():
 
 def stop_neo4j_docker():
     """Stops the Neo4j docker container."""
+    if settings.NEO4J_URI:
+        return
     container_name = settings.NEO4J_CONTAINER_NAME
-    print(f"Stopping Neo4j container '{container_name}'...")
     try:
         subprocess.run(["docker", "stop", container_name], check=True)
         print("Neo4j container stopped.")
@@ -89,6 +93,6 @@ def stop_neo4j_docker():
 
 def get_neo4j_driver() -> Driver:
     """Returns a Neo4j driver instance."""
-    uri = f"bolt://{settings.NEO4J_HOST}:{settings.NEO4J_BOLT_PORT}"
-    auth = (settings.NEO4J_USER, settings.NEO4J_PASSWORD)
+    uri = settings.NEO4J_URI if settings.NEO4J_URI else f"bolt://{settings.NEO4J_HOST}:{settings.NEO4J_BOLT_PORT}"
+    auth = (settings.NEO4J_USERNAME, settings.NEO4J_PASSWORD)
     return GraphDatabase.driver(uri, auth=auth)

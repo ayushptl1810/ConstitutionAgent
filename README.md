@@ -27,8 +27,8 @@ Nexus Lex uses a multi-agent orchestration layer powered by **LangGraph**, combi
 
 ### Backend (Python / FastAPI)
 
-- **Graph Database**: Neo4j (local containerized instance).
-- **Vector Database**: Qdrant (local containerized instance).
+- **Graph Database**: Neo4j (Local Docker or Neo4j Aura Cloud).
+- **Vector Database**: Qdrant (Local Docker or Qdrant Cloud).
 - **Orchestration**: LangGraph (for complex node-based agent workflows).
 - **Models**:
   - **Reasoning**: Llama 3.3 70B via Groq (Ultra-fast inference).
@@ -50,11 +50,14 @@ Nexus Lex uses a multi-agent orchestration layer powered by **LangGraph**, combi
 │   ├── core/              # LangGraph workflow definitions & Ingestion logic
 │   ├── services/          # Core intelligence modules (Neo4j, Qdrant, Reasoner)
 │   ├── utils/             # Configuration & system settings
+│   ├── .env.template      # Environment configuration template
 │   └── main.py            # FastAPI entry point & Docker lifecycle management
 ├── frontend/
 │   ├── src/
 │   │   ├── components/    # 3D Graph, Legal Dossier, System Terminal
 │   │   └── store/         # Zustand global state (LexStore)
+├── Dockerfile.neo4j       # Custom Neo4j build with data pre-loading
+├── Dockerfile.qdrant      # Custom Qdrant build with data pre-loading
 ├── neo4j_data/            # Persistent graph storage
 └── qdrant_storage/        # Persistent vector storage
 ```
@@ -86,11 +89,11 @@ Nexus Lex uses a multi-agent orchestration layer powered by **LangGraph**, combi
     pip install -r requirements.txt
     ```
 4.  Configure environment variables:
-    Create a `.env` file in the `agent/` directory:
-    ```env
-    GROQ_API_KEY=your_key_here
-    NEO4J_PASSWORD=password
+    Nexus Lex supports **Hybrid Cloud Mode**. Copy the template to get started:
+    ```bash
+    cp .env.template .env
     ```
+    Then, fill in your `GROQ_API_KEY`. To use cloud databases, provide `NEO4J_URI` and `QDRANT_ENDPOINT`; otherwise, the system defaults to local Docker.
 5.  Launch the API:
     ```bash
     uvicorn main:app --reload
@@ -111,6 +114,17 @@ Nexus Lex uses a multi-agent orchestration layer powered by **LangGraph**, combi
     ```bash
     npm run dev
     ```
+
+---
+
+## ☁️ Cloud vs. Local Deployment
+
+Nexus Lex features a **Zero-Config Lifecycle Manager**. It automatically detects your deployment environment based on your `.env` configuration:
+
+- **Local Developer Mode**: If no cloud URIs are detected, the API automatically pulls and launches **Neo4j** and **Qdrant** Docker containers on startup. It handles the entire lifecycle (start/stop) and persists data to local volumes.
+- **Hybrid Cloud Mode**: If a `NEO4J_URI` (Aura) or `QDRANT_ENDPOINT` (Cloud) is provided, the system suppresses the local Docker lifecycle and establishes high-performance remote connections. This is recommended for production-grade reliability and larger datasets.
+
+---
 
 ## 🔍 Knowledge Graph Relationships
 
