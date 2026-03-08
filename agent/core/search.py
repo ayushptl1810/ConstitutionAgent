@@ -1,11 +1,11 @@
-from qdrant_client import QdrantClient
 from qdrant_client.http import models
 from utils.config import settings
 from sentence_transformers import SentenceTransformer
+from services.qdrant import get_qdrant_client
 
 class SearchService:
     def __init__(self):
-        self.client = QdrantClient(host=settings.QDRANT_HOST, port=settings.QDRANT_PORT)
+        self.client = get_qdrant_client()
         # We need an embedding model to vectorize the query
         self.encoder = SentenceTransformer('BAAI/bge-small-en-v1.5') 
         self.collection_name = settings.QDRANT_COLLECTION_NAME

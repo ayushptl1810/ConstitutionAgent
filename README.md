@@ -73,7 +73,7 @@ Nexus Lex uses a multi-agent orchestration layer powered by **LangGraph**, combi
 - Docker (required for automated database lifecycle)
 - Groq API Key
 
-### Backend Setup
+### Backend Setup (Local & Cloud)
 
 1.  Navigate to the `agent` directory:
     ```bash
@@ -99,6 +99,16 @@ Nexus Lex uses a multi-agent orchestration layer powered by **LangGraph**, combi
     uvicorn main:app --reload
     ```
     _Note: The API will automatically start Neo4j and Qdrant Docker containers on startup._
+
+### Deployment to Hugging Face Spaces
+
+The `agent` is pre-configured for deployment as a **Docker Space** on Hugging Face:
+
+1.  Create a new Space on Hugging Face and select **Docker** as the SDK.
+2.  Set the **Repository Structure** to point to the `agent/` directory or push only the `agent/` folder to the space.
+3.  Add your secrets (from `.env`) to the Hugging Face **Space Secrets** settings:
+    - `GROQ_API_KEY`, `NEO4J_URI`, `NEO4J_PASSWORD`, `QDRANT_ENDPOINT`, etc.
+4.  The space will automatically use the provided `agent/Dockerfile` and run on port **7860**.
 
 ### Frontend Setup
 
