@@ -22,7 +22,7 @@ const NexusGraph = () => {
   useEffect(() => {
     if (fgRef.current && cameraResetTrigger > 0) {
       fgRef.current.cameraPosition(
-        { x: 0, y: 0, z: 500 }, // Home position
+        { x: 0, y: 0, z: 1000 }, // Home position (Further back)
         { x: 0, y: 0, z: 0 }, // Look at center
         2000, // Duration
       );
@@ -48,7 +48,7 @@ const NexusGraph = () => {
   const handleNodeClick = useCallback(
     (node) => {
       // 1. Camera Animation
-      const distance = 60;
+      const distance = 120; // Increased from 60 to prevent over-zooming
       const distRatio = 1 + distance / Math.hypot(node.x, node.y, node.z);
 
       fgRef.current.cameraPosition(
@@ -129,8 +129,8 @@ const NexusGraph = () => {
             return 0;
           return 2;
         }}
-        linkDirectionalParticleSpeed={0.005}
-        linkDirectionalParticleWidth={2}
+        linkDirectionalParticleSpeed={0.008}
+        linkDirectionalParticleWidth={1}
         linkDirectionalParticleColor={() => "#d4af37"}
         // Node Styling
         nodeLabel={(node) => `

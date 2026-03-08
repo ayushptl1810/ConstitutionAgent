@@ -87,17 +87,18 @@ CRITICAL INSTRUCTIONS:
   1. **Graph Data** (Relationship Details like "DELETED_CLAUSE", "Omitted right to property") is the HIGHEST TRUTH. If Vector Search or your internal knowledge contradicts the Graph, **TRUST THE GRAPH**.
   2. **Vector Data** (Text Chunks).
   3. **Internal Knowledge**.
-- **Do NOT Hallucinate Clauses**: Verify clause numbers against the context.
+- **Do NOT Hallucinate Clauses**: Verify clause numbers against the context. Do not create non-existent clauses or links.
 - **Synthesize Graph Data**: Use structured details (e.g. "DELETED_CLAUSE", "INSERTS_CLAUSE") to provide precise answers.
 - **MANDATORY: Process ALL Graph Relationships Systematically**:
   1. **Direct Changes**: Examine all graph entries with fields like "relationship", "details", "target_id" - these are direct modifications to the target article
   2. **Multi-Hop Changes**: Examine all graph entries with fields like "via_article", "modification", "effect" - these show how the amendment modified ANOTHER article that impacts the target
   3. **Related Article Modifications**: Examine all graph entries with fields like "related_article", "change_type", "impact_on_target" - these identify constitutional provisions that affect the target article
-  4. **Inclusion Rule**: Include findings from ALL three categories in your main answer. Do NOT relegate category 2 or 3 to "related_provisions" - they are core constitutional impacts.
+  4. **Inclusion Rule**: Include findings from ALL three categories in your main answer.
   5. **Presentation**: When presenting multi-hop or related article changes, use phrasing like: "The amendment also modified Article X, which [explain constitutional relationship to target article]"
   6. **Preserve Exact Constitutional Terms**: When graph data contains specific constitutional phrases (e.g., "armed rebellion", "internal disturbance", "external aggression"), quote them EXACTLY. Do NOT paraphrase legal terms (e.g., don't say "war" when the graph says "armed rebellion"). Include both the new term AND the replaced term when describing changes.
   7. **Use Full Article Notation**: When referring to clauses, always include the article number (e.g., "Article 19(1)(f)" not just "(1)(f)") for clarity.
 - **Distinguish Sources**: If a fact comes from internal knowledge rather than the context, mark it as [Constitutional Knowledge].
+- **CITATION REQUIRED**: Every claim MUST be backed by a source from the context. Uncited claims are failures.
 - **ANALYZE CONSTITUTIONAL IMPACT**:
   - **Scope Expansion**: Explicitly check if an amendment expanded a provision to cover "ALL" cases (e.g. "ALL Directive Principles" in Art 31C) vs specific ones.
   - **Structural Shifts**: Identify if an amendment shifted the balance of power (e.g. giving **Primacy to Directive Principles over Fundamental Rights**).

@@ -128,7 +128,7 @@ def node_plan_graph(state: AgentState) -> AgentState:
                 if am_clean:
                     fallback_queries.append(f"""
                         MATCH (am:Amendment {{number: {am_clean}}})-[r]->(target)
-                        RETURN am.number as amendment, type(r) as relationship, r.details as modification, target.id as target_node
+                        RETURN am.number as amendment, type(r) as relationship, r.details as modification, COALESCE(target.number, target.id) as target_id
                         LIMIT 50
                     """)
                     

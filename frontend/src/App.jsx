@@ -17,6 +17,7 @@ function App() {
     isSearching,
     searchResult,
     resetCamera,
+    clearAll,
   } = useLexStore();
 
   useEffect(() => {
@@ -123,11 +124,7 @@ function App() {
               type="button"
               onClick={() => {
                 setQuery("");
-                resetCamera();
-                useLexStore.setState({
-                  searchResult: null,
-                  executionTrace: [],
-                });
+                clearAll();
               }}
               className="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] uppercase tracking-widest text-white/40 hover:text-white transition-colors"
             >

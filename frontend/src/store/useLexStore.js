@@ -17,6 +17,7 @@ export const useLexStore = create((set, get) => ({
     "Establishing gRPC connection to Qdrant...",
     "Nexus Lex Intelligence Dashboard [READY]",
   ],
+  cameraResetTrigger: 0,
 
   // Stats & Timeline
   stats: null,
@@ -88,7 +89,23 @@ export const useLexStore = create((set, get) => ({
 
   setSelectedYear: (year) => set({ selectedYear: year }),
   resetCamera: () =>
-    set((state) => ({ cameraResetTrigger: state.cameraResetTrigger + 1 })),
+    set((state) => ({
+      cameraResetTrigger: (state.cameraResetTrigger || 0) + 1,
+    })),
   addTrace: (msg) =>
     set((state) => ({ executionTrace: [...state.executionTrace, msg] })),
+
+  clearAll: () => {
+    set({
+      searchResult: null,
+      isSearching: false,
+      executionTrace: [
+        "Initializing Neural Framework...",
+        "Establishing Bolt connection to Neo4j...",
+        "Establishing gRPC connection to Qdrant...",
+        "Nexus Lex Intelligence Dashboard [READY]",
+      ],
+    });
+    get().resetCamera();
+  },
 }));
