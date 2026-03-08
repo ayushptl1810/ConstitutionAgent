@@ -76,6 +76,14 @@ def health_check():
         
     return health_status
 
+@app.post("/cache/clear")
+def clear_api_cache():
+    """Wipes the in-memory cache for all dashboard data."""
+    global CACHE
+    for key in CACHE:
+        CACHE[key] = None
+    return {"status": "Cache Cleared"}
+
 @app.post("/search")
 async def search_amendments(request: SearchRequest):
     try:
@@ -120,7 +128,8 @@ def get_graph_exploration(limit: int = 1000):
         id(n) as source_id, labels(n)[0] as source_label, n.number as source_num, n.id as source_name, toInteger(n.year) as source_year,
         type(r) as rel_type,
         id(m) as target_id, labels(m)[0] as target_label, m.number as target_num, m.id as target_name, toInteger(m.year) as target_year
-    LIMIT {limit}
+    ORDER BY source_label ASC, source_year ASC
+    LIMIT 2000
     """
     
     try:
@@ -132,10 +141,15 @@ def get_graph_exploration(limit: int = 1000):
                 # Process Source Node
                 s_id = str(record["source_id"])
                 if s_id not in seen_nodes:
+                    # Explicitly check for None to avoid falsy 0 falling through
+                    s_name = record["source_num"]
+                    if s_name is None: s_name = record["source_name"]
+                    if s_name is None: s_name = s_id
+                    
                     nodes.append({
                         "id": s_id,
                         "label": record["source_label"],
-                        "name": record["source_num"] or record["source_name"] or s_id,
+                        "name": str(s_name),
                         "type": record["source_label"],
                         "year": record["source_year"]
                     })
@@ -144,10 +158,15 @@ def get_graph_exploration(limit: int = 1000):
                 # Process Target Node
                 t_id = str(record["target_id"])
                 if t_id not in seen_nodes:
+                    # Explicitly check for None to avoid falsy 0 falling through
+                    t_name = record["target_num"]
+                    if t_name is None: t_name = record["target_name"]
+                    if t_name is None: t_name = t_id
+                    
                     nodes.append({
                         "id": t_id,
                         "label": record["target_label"],
-                        "name": record["target_num"] or record["target_name"] or t_id,
+                        "name": str(t_name),
                         "type": record["target_label"],
                         "year": record["target_year"]
                     })

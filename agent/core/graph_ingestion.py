@@ -13,10 +13,11 @@ from groq import Groq
 # ============================================================================
 # Set to amendment number to resume from (e.g., 68 to skip 0-67)
 # Set to 0 or None to start from beginning
-RESUME_FROM = 67  # Change this to resume from a specific amendment
+RESUME_FROM = 0  # Change this to resume from a specific amendment
+REINGEST = True # Set to False to skip database clear
 
 # Auto-detect: If True, checks Neo4j for already-processed amendments
-# AUTO_DETECT_RESUME = True
+AUTO_DETECT_RESUME = False
 # ============================================================================
 
 class GraphIngestionService:
@@ -28,9 +29,21 @@ class GraphIngestionService:
         if settings.GROQ_API_KEY:
              self.groq_client = Groq(api_key=settings.GROQ_API_KEY)
              self.model = settings.GROQ_MODEL or "llama-3.3-70b-versatile"
+             print(f"Groq Client initialized with model: {self.model}")
         else:
-             print("Warning: GROQ_API_KEY not set. Semantic extraction disabled.")
-             self.groq_client = None
+             import os
+             env_key = os.getenv("GROQ_API_KEY")
+             if env_key:
+                 self.groq_client = Groq(api_key=env_key)
+                 self.model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+                 print(f"Groq Client initialized from os.environ with model: {self.model}")
+             else:
+                 print("Warning: GROQ_API_KEY not set in settings or environment. Semantic extraction disabled.")
+                 self.groq_client = None
+
+        if REINGEST and (RESUME_FROM == 0 or RESUME_FROM is None):
+            self.clear_database()
+            
         
     def close(self):
         self.driver.close()
@@ -79,102 +92,58 @@ class GraphIngestionService:
         if not self.groq_client: return []
         
         prompt = f"""
-        You are a Legal Knowledge Graph Architect. Analyze this Amendment Summary to extract a Knowledge Graph of entities and relationships.
+        You are a Highly Specialized Constitutional Law Scholar and Graph Architect.
+        Analyze this Amendment Summary to extract a precise Knowledge Graph of entities and relationships.
         
-        Amendment: {title}
+        AMENDMENT CONTEXT:
+        - Number: {title}
+        - Identifier for this amendment: "CURRENT_AMENDMENT" (MANDATORY: Use this as the source for all changes made by this amendment).
+        
         Summary: {summary}
         
-        Your Goal: Identify semantic changes to Articles and Clauses.
+        ### RELATIONSHIP SCHEMA (STRICT):
+        Use ONLY these relationship types:
+        1. **AMENDS**: Standard modification to an Article or Clause.
+        2. **REPEALS**: Entire Article removed from the flag.
+        3. **OMITS**: Specific Clause removed from an Article.
+        4. **SUBSTITUTES**: Entire Article or Clause replaced by new text.
+        5. **INSERTS**: New Article or Clause added.
+        6. **REFERS_TO**: One Article cites or mentions another.
+        7. **OVERRIDES**: A "Notwithstanding" clause where one Article takes precedence over another (e.g., Art 31C OVERRIDES Art 14).
+        8. **SUSPENDS**: An Article pauses the operation of another (e.g., Art 358 SUSPENDS Art 19 during Emergency).
+        9. **DEFINES**: A clause or article that provides the definition for a term used in another article.
         
-        RELATIONSHIP RULES:
-        1. **DELETES_CLAUSE**: When a specific clause is omitted/deleted (e.g. "Deleted Article 19(1)(f)").
-           - Target should be the specific clause e.g. "Article 19(1)(f)".
-        2. **REPEALS**: When an entire Article is removed.
-           - Target: "Article 31".
-        3. **INSERTS_CLAUSE**: New clause added.
-        4. **SUBSTITUTES_ARTICLE**: Entire article replaced.
-        5. **MODIFIES**: General change or restriction.
-        6. **SUSPENDS**: Emergency provisions (e.g. Art 358 SUSPENDS Art 19).
-        7. **RESTORES_CLAUSE**: (Rare) Only if explicitly bringing back a previously deleted clause.
-        
-        8. **OVERRIDES**: (e.g. Article 31C OVERRIDES Article 14).
-        
-        CRITICAL INSTRUCTIONS:
-        - **Source**: Use "CURRENT_AMENDMENT" for changes made by this amendment.
-        - **Cross-Article Links**: If the text says "Article 358 suspends Article 19", create a relationship:
-           `{{ "source": "Article 358", "relation": "SUSPENDS", "target": "Article 19" }}`
-        - **Target Format**:
-           - Articles: "Article 19"
-           - Clauses: "Article 19(1)(f)"
-        - **Process Every Item**: If the summary lists 10 points, extract 10 relationships.
-        - **Right to Property**: Amendment 44 DELETED Article 19(1)(f) and Article 31. Capture this exactly.
+        ### EXTRACTION RULES:
+        - **Strict IDs**: NEVER invent or guess amendment numbers. All direct actions of the current amendment MUST have `source: "CURRENT_AMENDMENT"`.
+        - **Entity Clarity**: 
+          - Articles: "Article 19", "Article 21A"
+          - Clauses: "Article 19(1)(f)", "Article 368(2)"
+        - **Contextual Links**: If Article X says it overrides Article Y, create `(Article X)-[:OVERRIDES]->(Article Y)`.
         
         Format:
-        Return a JSON Object with:
-        "relationships": [
-            {{ "source": "CURRENT_AMENDMENT", "relation": "DELETES_CLAUSE", "target": "Article 19(1)(f)", "details": "Omitted right to property" }},
-            {{ "source": "Article 358", "relation": "SUSPENDS", "target": "Article 19", "details": "Suspends freedoms during war" }}
-        ]
-
-        If no relevant semantic changes are found, return {{ "relationships": [] }}.
+        Return JSON Object:
+        {{
+          "relationships": [
+            {{ "source": "CURRENT_AMENDMENT", "relation": "AMENDS", "target": "Article 19", "details": "Modified to add reasonable restrictions" }},
+            {{ "source": "Article 358", "relation": "SUSPENDS", "target": "Article 19", "details": "Automatic suspension during proclaimed emergency" }}
+          ]
+        }}
         """
-        
-        for attempt in range(3):
-            try:
-                # Only sleep if we are retrying
-                if attempt > 0:
-                     time.sleep(5.0)
-                
-                content = ""
-                try:
-                    # Primary Strategy: Strict JSON Mode
-                    resp = self.groq_client.chat.completions.create(
-                        messages=[{"role": "user", "content": prompt}],
-                        model=self.model,
-                        response_format={"type": "json_object"}
-                    )
-                    content = resp.choices[0].message.content
-                except Exception as api_err:
-                    # Fallback Strategy: Text Mode if JSON validation fails (Error 400)
-                    if "400" in str(api_err) or "json_validate_failed" in str(api_err):
-                        print(f"JSON Mode failed for {title}. Falling back to Text Mode...")
-                        resp = self.groq_client.chat.completions.create(
-                            messages=[{"role": "user", "content": prompt + "\n\nOUTPUT RAW JSON ONLY. NO MARKDOWN."}],
-                            model=self.model
-                        )
-                        content = resp.choices[0].message.content
-                        
-                        # Strip Markdown Code Blocks
-                        match = re.search(r"```(?:json)?(.*?)```", content, re.DOTALL)
-                        if match:
-                            content = match.group(1)
-                    else:
-                        raise api_err
 
-                # Check for empty response
-                if not content or not content.strip():
-                    print(f"  ⚠️ Empty LLM response for {title}")
-                    if attempt < 2:
-                        continue
-                    return []
-                
-                # Parse and Validate
-                data = json.loads(content.strip())
-                
-                if "relationships" in data: return data["relationships"]
-                if isinstance(data, list): return data
-                if "changes" in data: return data["changes"] 
-                
-                return []
-            except Exception as e:
-                print(f"LLM Error on {title}: {e}")
-                if "429" in str(e):
-                    time.sleep((attempt + 1) * 5)
-                else:
-                     # If it's the last attempt, return empty
-                     if attempt == 2: return []
+        # If no relevant semantic changes are found, return {"relationships": []}
         return []
-    
+
+    def extract_with_validation(self, title: str, summary: str, max_retries: int = 2) -> List[dict]:
+        """Runs the four-pass extraction process for a single amendment."""
+        all_rels = []
+        passes = ["modifications", "deletions", "insertions", "cross_effects"]
+        
+        for p in passes:
+            rels = self.extract_chunk(title, summary, p)
+            all_rels.extend(rels)
+            
+        return all_rels
+
     def split_text_smart(self, text: str, threshold: int = 7000, overlap: int = 500) -> List[str]:
         """
         Smart text splitting:
@@ -184,11 +153,8 @@ class GraphIngestionService:
         if len(text) <= threshold:
             return [text]
         
-        # Split into balanced halves with overlap
         midpoint = len(text) // 2
-        
-        # Find good split point (end of sentence near midpoint)
-        for offset in range(0, 200):  # Look 200 chars around midpoint
+        for offset in range(0, 200):
             if midpoint + offset < len(text) and text[midpoint + offset] == '.':
                 midpoint = midpoint + offset + 1
                 break
@@ -196,149 +162,113 @@ class GraphIngestionService:
                 midpoint = midpoint - offset + 1
                 break
         
-        # Create chunks with overlap
         chunk1 = text[:midpoint + overlap]
         chunk2 = text[midpoint - overlap:]
-        
         return [chunk1, chunk2]
     
-    def extract_chunk(self, title: str, summary: str, chunk_type: str) -> List[dict]:
+    def extract_with_validation(self, title: str, summary: str, max_retries: int = 2) -> List[dict]:
         """
-        Extract a specific type of relationships from the amendment.
-        Handles large summaries by splitting them intelligently.
+        Extract semantic changes using 2 focused, mutually-exclusive passes.
         """
-        if not self.groq_client:
-            return []
-        
-        # Split summary if needed
-        text_chunks = self.split_text_smart(summary, threshold=7000, overlap=500)
-        
         all_relationships = []
+        # Combined into 2 passes to prevent categorization jitter
+        passes = ["structural", "mechanics"]
         
-        for chunk_idx, summary_chunk in enumerate(text_chunks):
-            chunk_label = f" (part {chunk_idx+1}/{len(text_chunks)})" if len(text_chunks) > 1 else ""
-            
-            if chunk_type == "modifications":
-                focus = """Extract MODIFICATIONS and SUBSTITUTIONS:
-- Which articles/clauses were MODIFIED or SUBSTITUTED?
-- Use relation: "MODIFIES" or "SUBSTITUTES_ARTICLE"
-- Target format: "Article 19" or "Article 19(1)(f)"
-- Include details about what changed"""
-            
-            elif chunk_type == "deletions":
-                focus = """Extract DELETIONS and REPEALS:
-- Which articles/clauses were DELETED, REMOVED, or REPEALED?
-- Use relation: "DELETES_CLAUSE" or "REPEALS"
-- CRITICAL: Include the deleted/removed text or key terms in details
-- Example: If "internal disturbance" was removed, MUST mention it in details"""
-            
-            elif chunk_type == "insertions":
-                focus = """Extract INSERTIONS and RESTORATIONS:
-- Which articles/clauses were INSERTED or RESTORED?
-- Use relation: "INSERTS_CLAUSE" or "RESTORES_CLAUSE"
-- Include details about what was added/restored"""
-            
-            elif chunk_type == "cross_effects":
-                focus = """Extract CROSS-ARTICLE CONSTITUTIONAL EFFECTS:
-- Does this create relationships where one article affects another?
-- Examples: "Article 358 SUSPENDS Article 19", "Article 31C OVERRIDES Article 14"
-- Use relations: "SUSPENDS", "OVERRIDES", "RESTRICTS", "REFERS_TO"
-- Source: The article that does the action (e.g., "Article 358")
-- Target: The article being affected (e.g., "Article 19")"""
-            
-            else:
-                return []
-            
-            prompt = f"""You are a constitutional amendment expert. Extract ONLY {chunk_type.upper()}{chunk_label} from this amendment.
-
-AMENDMENT: {title}
-SUMMARY: {summary_chunk}
-
-TASK: {focus}
-
-RULES:
-- Source: Use "CURRENT_AMENDMENT" for changes made by this amendment
-- Target: "Article NUMBER" or "Article NUMBER(clause)"
-- Details: Be specific, include key terms from the summary
-
-Return ONLY valid JSON:
-{{
-  "relationships": [
-    {{ "source": "CURRENT_AMENDMENT", "relation": "RELATION_TYPE", "target": "Article X", "details": "Specific change with key terms" }}
-  ]
-}}
-
-If no {chunk_type} are found, return {{"relationships": []}}
-"""
-            
-            try:
-                # Try JSON mode first
-                try:
-                    resp = self.groq_client.chat.completions.create(
-                        messages=[{"role": "user", "content": prompt}],
-                        model=self.model,
-                        temperature=0,
-                        response_format={"type": "json_object"}
-                    )
-                    content = resp.choices[0].message.content
-                except Exception as json_err:
-                    # Fallback to text mode if JSON validation fails
-                    if "400" in str(json_err) or "json_validate" in str(json_err):
-                        resp = self.groq_client.chat.completions.create(
-                            messages=[{"role": "user", "content": prompt + "\n\nRETURN ONLY VALID JSON, NO MARKDOWN."}],
-                            model=self.model,
-                            temperature=0
-                        )
-                        content = resp.choices[0].message.content
-                        # Strip markdown code blocks
-                        match = re.search(r"```(?:json)?(.*?)```", content, re.DOTALL)
-                        if match:
-                            content = match.group(1)
-                    else:
-                        raise json_err
-                
-                if not content or not content.strip():
-                    continue
-                
-                data = json.loads(content.strip())
-                chunk_rels = data.get("relationships", [])
-                all_relationships.extend(chunk_rels)
-            
-            except Exception as e:
-                print(f"  ⚠️ Chunk extraction failed ({chunk_type}{chunk_label}): {str(e)[:100]}")
-                continue
-
+        for p in passes:
+            time.sleep(1.0) # Rate limit protection
+            rels = self.extract_chunk(title, summary, p)
+            all_relationships.extend(rels)
+            print(f"    - Pass {p}: {len(rels)} relationships")
         
-        # Deduplicate relationships (same target + relation)
+        # Deduplicate
         seen = set()
         unique_rels = []
         for rel in all_relationships:
-            key = f"{rel.get('target', '')}_{rel.get('relation', '')}"
+            # Normalize for deduplication
+            src = str(rel.get('source', '')).strip().upper()
+            tgt = str(rel.get('target', '')).strip().upper()
+            rtype = str(rel.get('relation', '')).strip().upper()
+            key = f"{src}_{tgt}_{rtype}"
+            
             if key not in seen:
                 seen.add(key)
                 unique_rels.append(rel)
-        
         return unique_rels
-    
-    def extract_semantic_changes_chunked(self, title: str, summary: str) -> List[dict]:
+
+    def extract_chunk(self, title: str, summary: str, chunk_type: str) -> List[dict]:
         """
-        Extract semantic changes using chunked approach.
-        More reliable and accurate than monolithic extraction.
+        Extract a specific type of relationships from the amendment.
         """
-        if not self.groq_client:
-            return []
+        if not self.groq_client: return []
         
+        text_chunks = self.split_text_smart(summary, threshold=7000, overlap=500)
         all_relationships = []
         
-        # Extract in 4 focused chunks
-        chunks = ["modifications", "deletions", "insertions", "cross_effects"]
-        
-        for chunk_type in chunks:
-            time.sleep(0.5)  # Small delay between chunks
-            rels = self.extract_chunk(title, summary, chunk_type)
-            all_relationships.extend(rels)
-            print(f"    - {chunk_type}: {len(rels)} relationships")
-        
+        for chunk_idx, summary_chunk in enumerate(text_chunks):
+            if chunk_type == "structural":
+                focus = """
+                Extract Structural Alterations only:
+                - AMENDS: General modification.
+                - SUBSTITUTES: Total replacement of text.
+                - INSERTS: New Article/Clause/Schedule added.
+                - REPEALS/OMITS: Removal of text/Article.
+                """
+            elif chunk_type == "mechanics":
+                focus = """
+                Extract Legal Mechanics and Cross-References only:
+                - OVERRIDES: "Notwithstanding" clauses or precedence.
+                - SUSPENDS: Pausing an article (e.g., Emergency).
+                - REFERS_TO: Citing or mentioning another article.
+                - DEFINES: Providing a definition for a term used elsewhere.
+                """
+            else: focus = "Semantic extraction."
+
+            prompt = f"""
+Constitutional Scholar Task: Extract {chunk_type.upper()} from the summary.
+
+AMENDMENT: {title}
+SUMMARY PART: {summary_chunk}
+
+FOCUS: {focus}
+
+STRICT RULES:
+1. Actions by the amendment MUST use source: "CURRENT_AMENDMENT".
+2. If Article A affects Article B, source: "Article A", target: "Article B".
+3. Article format: "19", "21A", "19(1)(f)".
+4. Return JSON only.
+
+JSON Format:
+{{ "relationships": [ {{ "source": "...", "relation": "...", "target": "...", "details": "..." }} ] }}
+"""
+            # Retry loop for malformed generation or transient errors
+            max_chunk_retries = 3
+            for attempt in range(max_chunk_retries):
+                try:
+                    # Provide higher max_tokens to prevent truncation
+                    chat_completion = self.groq_client.chat.completions.create(
+                        messages=[{"role": "user", "content": prompt}],
+                        model=self.model,
+                        temperature=0,
+                        max_tokens=4096,
+                        response_format={"type": "json_object"}
+                    )
+                    content = chat_completion.choices[0].message.content.strip()
+                    data = json.loads(content)
+                    chunk_rels = data.get("relationships", [])
+                    all_relationships.extend(chunk_rels)
+                    break # Success, break retry loop
+                except Exception as e:
+                    err_str = str(e).lower()
+                    # 429 should be handled by the caller to trigger key rotation exit
+                    if "429" in err_str or "rate_limit" in err_str or "insufficient_balance" in err_str:
+                        raise e
+                    
+                    print(f"  ⚠️ Chunk extraction attempt {attempt+1}/{max_chunk_retries} failed: {e}")
+                    if attempt < max_chunk_retries - 1:
+                        time.sleep(2 * (attempt + 1)) # Exponential-ish backoff
+                    else:
+                        print(f"  ❌ Failed to extract chunk after {max_chunk_retries} attempts.")
+                
         return all_relationships
     
     def validate_extraction(self, title: str, summary: str, relationships: List[dict]) -> dict:
@@ -403,23 +333,14 @@ Be strict: If ANY significant term or relationship from the summary is missing, 
             print(f"  ⚠️ Validation error (assuming valid): {e}")
             return {"valid": True, "confidence": 0.85, "feedback": ""}
     
-    def extract_with_validation(self, title: str, summary: str, max_retries: int = 2) -> List[dict]:
-        """
-        Extract semantic changes using chunked approach.
-        No validation loop - just extract once for speed.
-        """
-        relationships = self.extract_semantic_changes_chunked(title, summary)
-        print(f"  ✓ Extracted {len(relationships)} relationships")
-        return relationships
-
-    def resolve_entity(self, tx, entity_str: str, current_am_num: int):
+    def resolve_entity(self, tx, entity_str: str, current_am_num: int, current_year: int):
         """Resolves an entity string to a Neo4j Node and returns the node reference variable."""
         if not entity_str: return None, None
         entity_str = entity_str.strip()
         
         # 1. Current Amendment
         if entity_str == "CURRENT_AMENDMENT":
-             tx.run("MERGE (am:Amendment {number: $num})", {"num": current_am_num})
+             tx.run("MERGE (am:Amendment {number: $num}) SET am.year = $year", {"num": current_am_num, "year": current_year})
              return "Amendment", {"number": current_am_num}
              
         # 2. Specific Amendment
@@ -440,27 +361,28 @@ Be strict: If ANY significant term or relationship from the summary is missing, 
             clause_id = f"{art_num}{clause_suffix}" # e.g. 19(1)(f)
             
             # Ensure Article Parent
-            tx.run("MERGE (a:Article {number: $anum})", {"anum": art_num})
+            tx.run("MERGE (a:Article {number: $anum}) ON CREATE SET a.year = $year", {"anum": art_num, "year": current_year})
             # Ensure Clause
             tx.run("""
                 MATCH (a:Article {number: $anum})
                 MERGE (c:Clause {id: $cid})
+                ON CREATE SET c.year = $year
                 MERGE (c)-[:PART_OF]->(a)
-            """, {"anum": art_num, "cid": clause_id})
+            """, {"anum": art_num, "cid": clause_id, "year": current_year})
             return "Clause", {"id": clause_id}
 
         # 4. Schedule
         sched_match = re.search(r'(\d+)\w*\s+Schedule', entity_str, re.IGNORECASE)
         if sched_match:
             sid = sched_match.group(1)
-            tx.run("MERGE (s:Schedule {id: $sid})", {"sid": sid})
+            tx.run("MERGE (s:Schedule {id: $sid}) ON CREATE SET s.year = $year", {"sid": sid, "year": current_year})
             return "Schedule", {"id": sid}
 
         # 5. Article (Fallback)
         # Clean "Article " prefix
         clean_art = entity_str.replace("Article", "").replace("article", "").strip()
         if clean_art:
-            tx.run("MERGE (a:Article {number: $anum})", {"anum": clean_art})
+            tx.run("MERGE (a:Article {number: $anum}) ON CREATE SET a.year = $year", {"anum": clean_art, "year": current_year})
             return "Article", {"number": clean_art}
             
         return None, None
@@ -545,13 +467,14 @@ Be strict: If ANY significant term or relationship from the summary is missing, 
                             
                             # Basic validation for Cypher safety
                             if not re.match(r"^[A-Z_]+$", r_type):
-                                r_type = "MODIFIES"
+                                r_type = "AMENDS"
                             
                             if not t_raw: continue
                             
                             # Resolve Nodes
-                            sType, sProps = self.resolve_entity(session, s_raw, current_am_num)
-                            tType, tProps = self.resolve_entity(session, t_raw, current_am_num)
+                            current_year = int(metadata.get("year", 1950))
+                            sType, sProps = self.resolve_entity(session, s_raw, current_am_num, current_year)
+                            tType, tProps = self.resolve_entity(session, t_raw, current_am_num, current_year)
                             
                             if sType and tType:
                                 # Build Query dynamically based on resolved types

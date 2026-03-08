@@ -223,15 +223,13 @@ def node_validate(state: AgentState) -> AgentState:
     context_data = state.get("context_data", {})
     retry_count = state.get("retry_count", 0)
     
-    has_direct = any("target_id" in r for r in graph_results)
-    has_multihop = any("via_article" in r for r in graph_results)
-    has_related = any("related_article" in r for r in graph_results)
+    # Log graph results summary
+    found_types = []
+    if any("target_id" in r for r in graph_results): found_types.append("Direct")
+    if any("via_article" in r for r in graph_results): found_types.append("Multi-hop")
+    if any("related_article" in r for r in graph_results): found_types.append("Related")
     
-    queries_with_data = sum([has_direct, has_multihop, has_related])
-    print(f"DEBUG: Graph completeness: {queries_with_data}/{len(cypher_queries)} query patterns returned data")
-    print(f"  - Direct changes: {'✓' if has_direct else '✗'}")
-    print(f"  - Multi-hop changes: {'✓' if has_multihop else '✗'}")
-    print(f"  - Related article changes: {'✓' if has_related else '✗'}")
+    print(f"DEBUG: Graph context contains {len(graph_results)} nodes across {', '.join(found_types) if found_types else 'no'} relationship patterns.")
     
     # We delegate full judgment of context completeness to the QA LLM instead of a hard-coded check.
     

@@ -37,12 +37,10 @@ Your task:
 4. Check: Any missing key articles?
 5. **Check: Amendment Years** - Ensure the year assigned to an amendment EXACTLY matches the source data (graph or vector context). Penalize any hallucinated or unprovided years.
 6. **Check: Citations Accuracy** - Ensure that the cited `sources` actually support the claim and don't contradict the generated answer.
-7. **Check: Graph Data Coverage** - Examine the graph results for THREE types of data:
-   - **Direct Changes**: Entries with "target_id", "relationship", "details" fields (direct modifications to the article)
-   - **Multi-Hop Changes**: Entries with "via_article", "modification", "effect" fields (changes to OTHER articles that impact the target)
-   - **Related Article Changes**: Entries with "related_article", "change_type", "impact_on_target" fields (constitutional provisions affecting the target)
-   
-   For each type present in graph results, verify the answer mentions it IF IT IS RELEVANT to the user's query. Do NOT flag issues for omitting irrelevant graph nodes (e.g. general history when asking about a specific amendment).
+7. **Check: Context Sufficiency** - Does the provided Graph Data and Vector Context actually contain enough information to answer the user's specific query? 
+   - If the query is complex (multi-hop, temporal), does the context provide the necessary connections?
+   - If the query is simple, is the direct information complete?
+   - **DO NOT** penalize the answer for missing "multi-hop" or "related" data if the query does not constitutionally require it.
    
 8. Estimate FINAL CONFIDENCE
 
@@ -55,14 +53,13 @@ Return ONLY valid JSON:
     "all_sources_cited": true|false,
     "no_contradictions": true|false,
     "citations_accurate": true|false,
-    "graph_data_fully_used": true|false
+    "context_sufficient_for_query": true|false
   }},
   "quality_issues": [
     "Missing Amendment X",
     "Citation format incorrect",
-    "Article X not explained",
-    "Multi-hop relationships (e.g., via Article 358) found in graph but not mentioned in answer",
-    "Related article modifications (e.g., Article 31 impact) found in graph but not discussed"
+    "Answer contradicts Graph data source Y",
+    "Information gap: Query asks for Z but context only provides W"
   ],
   "missing_entities": {{
     "amendments": [],
@@ -76,13 +73,13 @@ Return ONLY valid JSON:
 }}
 
 Quality thresholds:
-- PASS: All checks ✓, confidence > 0.90, graph data fully used
-- REVIEW: 1-2 issues, confidence 0.75-0.90, or graph data partially missing from answer
-- REFINE: >2 issues, confidence < 0.75, or critical graph data missing → trigger retry
+- PASS: All checks ✓, confidence > 0.90, sufficient context provided
+- REVIEW: 1-2 minor issues, confidence 0.75-0.90, answer is mostly correct
+- REFINE: Material information missing from context OR answer contains major inaccuracies → trigger retry
 
 Retry type guidance:
-- Use "retry_type": "retrieve" if graph results are incomplete (missing multi-hop or related data) OR vector context is insufficient
-- Use "retry_type": "reason" if graph/vector data is complete but answer failed to use it properly (e.g., multi-hop relationships present but not mentioned)
+- Use "retry_type": "retrieve" if the context (graph/vector) is fundamentally missing the answer to the query.
+- Use "retry_type": "reason" if the context HAS the answer, but the Reasoner LLM ignored it or hallucinated.
         """
 
         try:

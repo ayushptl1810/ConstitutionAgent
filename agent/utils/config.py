@@ -1,3 +1,4 @@
+import os
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
@@ -30,6 +31,7 @@ class Settings(BaseSettings):
     GROQ_MODEL: str = "qwen/qwen3-32b"
     GROQ_FAST_MODEL: str = "llama-3.1-8b-instant"
 
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
+    _env_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env")
+    model_config = SettingsConfigDict(env_file=_env_path, env_file_encoding="utf-8", extra="ignore")
 
 settings = Settings()

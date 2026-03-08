@@ -73,19 +73,18 @@ YOUR TOOLBOX (Graph Schema):
   - `Clause` (property: `id` (string)) (e.g. "19(1)(a)")
   - `Schedule` (property: `id` (string))
 - Relationships (Directed):
-  - `(Amendment)-[:MODIFIES|DELETES_CLAUSE|INSERTS_CLAUSE|REPEALS|RESTRICTS|OVERRIDES|SUBSTITUTES_ARTICLE|RESTORES_CLAUSE]->(Article|Clause)`
-  - `(Article)-[:REFERS_TO|SUSPENDS|RESTRICTS|OVERRIDES]->(Article)`
+  - `(Amendment)-[:AMENDS|SUBSTITUTES|INSERTS|OMITS|REPEALS|OVERRIDES|SUSPENDS|REFERS_TO|DEFINES]->(Article|Clause)`
+  - `(Article)-[:REFERS_TO|SUSPENDS|OVERRIDES|DEFINES]->(Article)`
   - `(Clause)-[:PART_OF]->(Article)`
 
 YOUR GOAL:
 Generate 3 distinct Cypher queries:
 1. **Direct Changes**: Find changes to the Article OR its Clauses.
-   - Use `target.number` for Articles and `target.id` for Clauses.
-   - Preferred Pattern: `MATCH (am:Amendment {{number: ...}})-[r]->(a:Article {{number: '...'}}) RETURN am.number as amendment, am.year as year, type(r) as relationship, r.details as details, a.number as target_id UNION MATCH (am:Amendment {{number: ...}})-[r]->(c:Clause)-[:PART_OF]->(a:Article {{number: '...'}}) RETURN am.number as amendment, am.year as year, type(r) as relationship, r.details as details, c.id as target_id`
+   - Preferred Pattern: `MATCH (am:Amendment)-[r]->(target) WHERE (target:Article AND target.number = '...') OR (target:Clause AND target.id STARTS WITH '...') RETURN am.number as amendment, am.year as year, type(r) as relationship, r.details as details, coalesce(target.number, target.id) as target_id`
 2. **Contextual Changes (Multi-hop)**: Find if the Amendment modified *another* Article (like 358) that impacts the target Article (like 19).
-   - Pattern: `MATCH (am:Amendment {{number: ...}})-[r1]->(other:Article)-[r2]->(target:Article {{number: '...'}}) RETURN am.number as amendment, am.year as year, other.number as via_article, r1.details as modification, type(r2) as effect`
+   - Pattern: `MATCH (am:Amendment)-[r1]->(other:Article)-[r2:SUSPENDS|OVERRIDES|REFERS_TO]->(target:Article {{number: '...'}}) RETURN am.number as amendment, am.year as year, other.number as via_article, r1.details as modification, type(r2) as effect`
 3. **Related Provisions (Smart Expansion)**: Find articles that constitutionally affect the target, then check if the amendment modified those related articles.
-   - Pattern: `MATCH (related:Article)-[r_impact:SUSPENDS|OVERRIDES|REFERS_TO]->(target:Article {{number: '...'}}) WITH related, r_impact MATCH (am:Amendment {{number: ...}})-[r_change]->(related) RETURN am.number as amendment, am.year as year, related.number as related_article, type(r_change) as change_type, r_change.details as change_details, type(r_impact) as impact_on_target`
+   - Pattern: `MATCH (related:Article)-[r_impact:SUSPENDS|OVERRIDES|REFERS_TO]->(target:Article {{number: '...'}}) WITH related, r_impact MATCH (am:Amendment)-[r_change]->(related) RETURN am.number as amendment, am.year as year, related.number as related_article, type(r_change) as change_type, r_change.details as change_details, type(r_impact) as impact_on_target`
 
 CRITICAL INSTRUCTIONS:
 - **Explicit Returns**: ALWAYS return specific properties (e.g. `r.details`, `target.id`), NOT the whole object (e.g. `r`). Objects serialize poorly.
