@@ -56,28 +56,6 @@ function App() {
             </p>
           </div>
         </div>
-
-        {/* Stats Strip */}
-        {stats && (
-          <div className="flex flex-col gap-4 pt-8">
-            <div className="glass-panel p-4 flex flex-col gap-1 w-48 bg-white/5">
-              <span className="text-[9px] uppercase tracking-widest text-gold/60">
-                Active Provisions
-              </span>
-              <span className="text-xl font-serif text-white">
-                {stats.articles + stats.clauses}
-              </span>
-            </div>
-            <div className="glass-panel p-4 flex flex-col gap-1 w-48 bg-white/5">
-              <span className="text-[9px] uppercase tracking-widest text-cyan/60">
-                Graph Complexity
-              </span>
-              <span className="text-xl font-serif text-white">
-                {stats.total_connections}
-              </span>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Search Overlay */}
@@ -145,9 +123,10 @@ function App() {
       <SystemTerminal />
       <TemporalTimeline />
 
-      {/* Footer Branding */}
-      <div className="absolute bottom-1 right-12 text-[8px] uppercase tracking-[0.5em] text-white/20 z-10 py-1 border-t border-white/5">
-        Constitution Intelligence Agent — Alpha v1.0
+      {/* Simplified System Footer */}
+      <div className="absolute bottom-4 left-12 z-10 flex items-center gap-4 text-[8px] tracking-[0.4em] text-white/20 font-mono">
+        <div className="w-1 h-1 rounded-full bg-cyan/40 animate-pulse" />
+        NEXUS_LEX_PLATFORM // PRE_ALPHA_STABLE
       </div>
     </div>
   );

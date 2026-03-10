@@ -63,25 +63,63 @@ export const useLexStore = create((set, get) => ({
         "LangGraph sequence initiated...",
       ],
     }));
+
     try {
-      const res = await axios.post(`${API_BASE}/search`, { query });
-      const newTrace = res.data.execution_trace || [];
-      set((state) => ({
-        searchResult: res.data,
-        executionTrace: [
-          ...state.executionTrace,
-          ...newTrace,
-          "Analysis Complete.",
-        ],
-        isSearching: false,
-      }));
+      const response = await fetch(`${API_BASE}/search`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query }),
+      });
+
+      if (!response.ok) throw new Error("Network response was not ok");
+      if (!response.body) throw new Error("ReadableStream not supported");
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        // Keep the last partial line in the buffer
+        buffer = lines.pop() || "";
+
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          try {
+            const event = JSON.parse(line);
+            if (event.type === "trace") {
+              set((state) => ({
+                executionTrace: [...state.executionTrace, event.message],
+              }));
+            } else if (event.type === "result") {
+              set((state) => ({
+                searchResult: event.payload,
+                executionTrace: [
+                  ...state.executionTrace,
+                  ...(event.payload.execution_trace || []),
+                  "Analysis Complete.",
+                ],
+                isSearching: false,
+              }));
+            } else if (event.type === "error") {
+              throw new Error(event.message);
+            }
+          } catch (e) {
+            console.error("Error parsing stream line:", e, line);
+          }
+        }
+      }
     } catch (err) {
       console.error("Search error:", err);
       set((state) => ({
         isSearching: false,
         executionTrace: [
           ...state.executionTrace,
-          "ERROR: Nexus connection timeout during reasoning.",
+          `ERROR: ${err.message || "Nexus connection timeout during reasoning."}`,
         ],
       }));
     }
