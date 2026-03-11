@@ -12,7 +12,7 @@ const Dossier = () => {
     <motion.div
       initial={{ x: 400, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
-      className="fixed right-6 top-24 bottom-24 w-[450px] glass-panel z-20 flex flex-col overflow-hidden"
+      className="fixed bottom-0 left-0 right-0 md:left-auto md:right-6 md:top-24 md:bottom-24 w-full md:w-[450px] md:h-auto h-[60vh] md:max-h-none glass-panel z-40 flex flex-col overflow-hidden rounded-t-3xl md:rounded-xl shadow-[0_-20px_50px_rgba(0,0,0,0.5)] md:shadow-2xl"
     >
       <div className="p-6 border-b border-white/10 bg-white/5 flex items-center justify-between">
         <div className="flex items-center gap-3">

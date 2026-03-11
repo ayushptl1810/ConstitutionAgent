@@ -10,7 +10,7 @@ const TemporalTimeline = () => {
   }, [fetchTimeline]);
 
   return (
-    <div className="fixed bottom-8 left-12 right-12 h-20 glass-panel z-20 px-8 flex flex-col justify-center">
+    <div className="fixed bottom-4 left-4 right-4 md:bottom-8 md:left-12 md:right-12 h-16 md:h-20 glass-panel z-20 px-4 md:px-8 flex flex-col justify-center">
       <div className="flex justify-between items-end mb-2">
         <span className="text-[10px] text-white/30 tracking-widest uppercase">
           Temporal Evolution

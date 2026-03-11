@@ -38,20 +38,20 @@ function App() {
       <div className="absolute inset-0 bg-gradient-to-t from-onyx via-transparent to-transparent pointer-events-none" />
 
       {/* Header / Sidebar Branding */}
-      <div className="absolute top-8 left-8 z-30 flex flex-col gap-6">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 glass-panel border-gold/30 flex items-center justify-center overflow-hidden">
+      <div className="absolute top-4 left-4 md:top-8 md:left-8 z-30 flex flex-col gap-6">
+        <div className="flex items-center gap-3 md:gap-4">
+          <div className="w-10 h-10 md:w-12 md:h-12 glass-panel border-gold/30 flex items-center justify-center overflow-hidden">
             <img
               src="/logo.png"
               alt="Nexus Lex Logo"
-              className="w-12 h-12 object-contain"
+              className="w-8 h-8 md:w-12 md:h-12 object-contain"
             />
           </div>
           <div>
-            <h1 className="text-2xl font-serif tracking-tighter text-white">
+            <h1 className="text-lg md:text-2xl font-serif tracking-tighter text-white">
               NEXUS <span className="text-gold">LEX</span>
             </h1>
-            <p className="text-[10px] uppercase tracking-[0.3em] text-white/40">
+            <p className="text-[8px] md:text-[10px] uppercase tracking-[0.3em] text-white/40 hidden sm:block">
               Constitutional Intelligence
             </p>
           </div>
@@ -61,20 +61,22 @@ function App() {
       {/* Search Overlay */}
       <div
         className={clsx(
-          "absolute left-1/2 -translate-x-1/2 z-30 transition-all duration-700 w-full max-w-2xl px-6",
-          isSearching || searchResult ? "top-12" : "top-1/2 -translate-y-1/2",
+          "absolute left-1/2 -translate-x-1/2 z-30 transition-all duration-700 w-full px-6",
+          isSearching || searchResult ?
+            "top-20 md:top-12 max-w-xl"
+          : "top-1/2 -translate-y-1/2 max-w-2xl",
         )}
       >
         {!isSearching && !searchResult && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-8"
+            className="text-center mb-6 md:mb-8"
           >
-            <h2 className="text-4xl font-serif text-white mb-2">
+            <h2 className="text-2xl md:text-4xl font-serif text-white mb-2">
               Explore the Constitution
             </h2>
-            <p className="text-gold/60 text-sm italic font-serif">
+            <p className="text-gold/60 text-xs md:text-sm italic font-serif">
               "Query the structural evolution of the Indian legal framework"
             </p>
           </motion.div>
@@ -86,16 +88,19 @@ function App() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Ask about Article 19, the 44th Amendment..."
+            placeholder="Ask about Article 19, 44th Amendment..."
             className={clsx(
-              "relative w-full glass-panel bg-black/80 pl-16 pr-6 text-white placeholder:text-white/20 focus:outline-none focus:ring-1 focus:ring-gold/50 transition-all",
-              isSearching || searchResult ? "h-12 text-base" : "h-16 text-lg",
+              "relative w-full glass-panel bg-black/80 pl-12 md:pl-16 pr-6 text-white placeholder:text-white/20 focus:outline-none focus:ring-1 focus:ring-gold/50 transition-all",
+              isSearching || searchResult ?
+                "h-10 md:h-12 text-sm md:text-base"
+              : "h-14 md:h-16 text-base md:text-lg",
             )}
           />
           <Search
-            className="absolute left-6 top-1/2 -translate-y-1/2 text-gold/60"
-            size={isSearching || searchResult ? 18 : 24}
+            className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 text-gold/60"
+            size={isSearching || searchResult ? 16 : 22}
           />
+          {/* ... existing clear and activity buttons ... */}
 
           {(isSearching || searchResult) && (
             <button
