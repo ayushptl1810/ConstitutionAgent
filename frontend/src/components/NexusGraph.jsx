@@ -72,8 +72,10 @@ const NexusGraph = () => {
     [fgRef, performSearch],
   );
 
+  const isMobile = dimensions.width < 768;
+
   return (
-    <div className="absolute inset-0 z-0">
+    <div className="absolute inset-0 z-0 text-white">
       <ForceGraph3D
         ref={fgRef}
         graphData={graphData}
@@ -190,12 +192,16 @@ const NexusGraph = () => {
 
           return new THREE.Mesh(geometry, material);
         }}
-        nodeResolution={24}
-        onNodeClick={handleNodeClick}
+        nodeResolution={isMobile ? 8 : 24}
+        enablePointerInteraction={!isMobile}
+        enableNavigationControls={!isMobile}
         showNavInfo={false}
+        onNodeClick={isMobile ? null : handleNodeClick}
         enableNodeDrag={false}
         onNodeHover={(node) => {
-          document.body.style.cursor = node ? "pointer" : "default";
+          if (!isMobile) {
+            document.body.style.cursor = node ? "pointer" : "default";
+          }
         }}
       />
     </div>
