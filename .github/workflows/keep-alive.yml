@@ -1,0 +1,21 @@
+name: Neo4j Keep-Alive Ping
+
+on:
+  schedule:
+    # Runs at 12:00 PM UTC every day
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping-db:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the /stats endpoint
+        run: |
+          echo "Hitting the API to keep Neo4j awake..."
+          response=$(curl -s -o /dev/null -w "%{http_code}" ${{ secrets.API_BASE_URL }}/stats)
+          if [ "$response" -eq 200 ]; then
+            echo "Successfully pinged the API (Status: 200). Neo4j should be awake."
+          else
+            echo "Warning: API returned status $response. The database might be sleeping."
+          fi
