@@ -1,14 +1,12 @@
-# Nexus Lex: Constitutional Intelligence Agent
+# Samvidha: Constitutional Intelligence Agent
 
-![Nexus Lex Banner](frontend/public/logo.png)
-
-Nexus Lex is a state-of-the-art **GraphRAG (Graph Retrieval-Augmented Generation)** platform designed for high-precision constitutional legal research. It transforms the Indian Constitution into a dynamic, queryable intelligence network, allowing users to trace the evolution of laws across decades of amendments.
+Samvidha is a state-of-the-art **GraphRAG (Graph Retrieval-Augmented Generation)** platform designed for high-precision constitutional legal research. It transforms the Indian Constitution into a dynamic, queryable intelligence network, allowing users to trace the evolution of laws across decades of amendments.
 
 ---
 
 ## 🏗️ System Architecture
 
-Nexus Lex uses a multi-agent orchestration layer powered by **LangGraph**, combining the structural precision of a Graph Database with the semantic depth of Vector Search.
+Samvidha uses a multi-agent orchestration layer powered by **LangGraph**, combining the structural precision of a Graph Database with the semantic depth of Vector Search.
 
 ### The Intelligence Loop (LangGraph)
 
@@ -91,7 +89,7 @@ Nexus Lex uses a multi-agent orchestration layer powered by **LangGraph**, combi
     pip install -r requirements.txt
     ```
 4.  Configure environment variables:
-    Nexus Lex supports **Hybrid Cloud Mode**. Copy the template to get started:
+    Samvidha supports **Hybrid Cloud Mode**. Copy the template to get started:
     ```bash
     cp .env.template .env
     ```
@@ -131,7 +129,7 @@ The `agent` is pre-configured for deployment as a **Docker Space** on Hugging Fa
 
 ## ☁️ Cloud vs. Local Deployment
 
-Nexus Lex features a **Zero-Config Lifecycle Manager**. It automatically detects your deployment environment based on your `.env` configuration:
+Samvidha features a **Zero-Config Lifecycle Manager**. It automatically detects your deployment environment based on your `.env` configuration:
 
 - **Local Developer Mode**: If no cloud URIs are detected, the API automatically pulls and launches **Neo4j** and **Qdrant** Docker containers on startup. It handles the entire lifecycle (start/stop) and persists data to local volumes.
 - **Hybrid Cloud Mode**: If a `NEO4J_URI` (Aura) or `QDRANT_ENDPOINT` (Cloud) is provided, the system suppresses the local Docker lifecycle and establishes high-performance remote connections. This is recommended for production-grade reliability and larger datasets.
@@ -140,7 +138,7 @@ Nexus Lex features a **Zero-Config Lifecycle Manager**. It automatically detects
 
 ## 🔍 Knowledge Graph Relationships
 
-Unlike traditional RAG systems that treat law as flat text, Nexus Lex models the Constitution as a **Directed Acyclic Graph (DAG)** of legal effects:
+Unlike traditional RAG systems that treat law as flat text, Samvidha models the Constitution as a **Directed Acyclic Graph (DAG)** of legal effects:
 
 | Relationship      | Description                        | Data Impact                              |
 | :---------------- | :--------------------------------- | :--------------------------------------- |
@@ -191,4 +189,4 @@ The system includes dedicated scripts for high-fidelity data population:
 
 ## 📜 Legal Disclaimer
 
-Nexus Lex is an AI-powered intelligence tool designed for research assistance. While it maintains a high degree of precision through GraphRAG, it should be used to augment, not replace, professional legal consultation. **Please note that AI-generated answers may be incorrect, partially correct, or missing critical nuances; always verify findings against official Gazette notifications.**
+Samvidha is an AI-powered intelligence tool designed for research assistance. While it maintains a high degree of precision through GraphRAG, it should be used to augment, not replace, professional legal consultation. **Please note that AI-generated answers may be incorrect, partially correct, or missing critical nuances; always verify findings against official Gazette notifications.**

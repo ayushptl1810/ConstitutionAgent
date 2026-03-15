@@ -43,13 +43,13 @@ function App() {
           <div className="w-10 h-10 md:w-12 md:h-12 glass-panel border-gold/30 flex items-center justify-center overflow-hidden">
             <img
               src="/logo.png"
-              alt="Nexus Lex Logo"
+              alt="Samvidha Logo"
               className="w-8 h-8 md:w-12 md:h-12 object-contain"
             />
           </div>
           <div>
             <h1 className="text-lg md:text-2xl font-serif tracking-tighter text-white">
-              NEXUS <span className="text-gold">LEX</span>
+              SAM<span className="text-gold">VIDHA</span>
             </h1>
             <p className="text-[8px] md:text-[10px] uppercase tracking-[0.3em] text-white/40 hidden sm:block">
               Constitutional Intelligence
@@ -131,7 +131,7 @@ function App() {
       {/* Simplified System Footer */}
       <div className="absolute bottom-4 left-12 z-10 flex items-center gap-4 text-[8px] tracking-[0.4em] text-white/20 font-mono">
         <div className="w-1 h-1 rounded-full bg-cyan/40 animate-pulse" />
-        NEXUS_LEX_PLATFORM // PRE_ALPHA_STABLE
+        SAMVIDHA_PLATFORM // PRE_ALPHA_STABLE
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ export const useLexStore = create((set, get) => ({
     "Initializing Neural Framework...",
     "Establishing Bolt connection to Neo4j...",
     "Establishing gRPC connection to Qdrant...",
-    "Nexus Lex Intelligence Dashboard [READY]",
+    "Samvidha Intelligence Dashboard [READY]",
   ],
   cameraResetTrigger: 0,
 
@@ -115,7 +115,7 @@ export const useLexStore = create((set, get) => ({
         isSearching: false,
         executionTrace: [
           ...state.executionTrace,
-          `ERROR: ${err.message || "Nexus connection timeout during reasoning."}`,
+          `ERROR: ${err.message || "Samvidha connection timeout during reasoning."}`,
         ],
       }));
     }
@@ -137,7 +137,7 @@ export const useLexStore = create((set, get) => ({
         "Initializing Neural Framework...",
         "Establishing Bolt connection to Neo4j...",
         "Establishing gRPC connection to Qdrant...",
-        "Nexus Lex Intelligence Dashboard [READY]",
+        "Samvidha Intelligence Dashboard [READY]",
       ],
     });
     get().resetCamera();
