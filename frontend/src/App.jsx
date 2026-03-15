@@ -61,7 +61,7 @@ function App() {
       {/* Search Overlay */}
       <div
         className={clsx(
-          "absolute left-1/2 -translate-x-1/2 z-30 transition-all duration-700 w-full px-6",
+          "absolute left-1/2 -translate-x-1/2 z-60 transition-all duration-700 w-full px-6",
           isSearching || searchResult ?
             "top-20 md:top-12 max-w-xl"
           : "top-1/2 -translate-y-1/2 max-w-2xl",

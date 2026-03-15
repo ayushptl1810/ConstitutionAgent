@@ -11,7 +11,7 @@ const SystemTerminal = () => {
   }, [executionTrace]);
 
   return (
-    <div className="hidden md:flex fixed bottom-8 right-6 w-[450px] h-36 glass-panel z-40 flex-col overflow-hidden font-mono text-[10px] shadow-2xl">
+    <div className="fixed bottom-4 right-6 w-[450px] h-36 glass-panel z-50 flex flex-col overflow-hidden font-mono text-[10px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/10">
       <div className="bg-white/5 px-4 py-2 flex items-center gap-2 border-b border-white/5">
         <Terminal size={10} className="text-cyan" />
         <span className="text-cyan/60 uppercase tracking-tighter">

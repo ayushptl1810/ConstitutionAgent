@@ -21,6 +21,8 @@ Nexus Lex uses a multi-agent orchestration layer powered by **LangGraph**, combi
 5.  **Legal Reasoning**: A specialized LLM synthesizes the context into a formal legal opinion with strict citation requirements.
 6.  **Quality Assurance**: A critique agent validates the answer against the retrieved facts, triggering a recursive "Refine" loop if gaps are detected.
 
+**⚡ Real-Time Intelligence Streaming**: The entire workflow is served via **Server-Sent Events (SSE)**. The frontend terminal streams execution traces live as agents complete their tasks, providing zero-latency feedback before the final opinion is even finished.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -68,7 +70,7 @@ Nexus Lex uses a multi-agent orchestration layer powered by **LangGraph**, combi
 
 ### Prerequisites
 
-- Python 3.14+
+- Python 3.10+
 - Node.js 20+
 - Docker (required for automated database lifecycle)
 - Groq API Key
@@ -158,6 +160,7 @@ The platform features a proprietary **Nexus Discovery Interface**:
 - **3D Intelligence Map**: A live Three.js visualization of the entire constitutional network. Nodes are color-coded (Red: Amendment, Yellow: Article, Blue: Clause).
 - **Temporal Timeline**: A scrubbable timeline that allows users to travel back to any year (e.g., 1976) and see exactly which provisions existed at that point in history.
 - **System Execution Trace**: A real-time terminal readout of the LangGraph agent's thinking process, providing transparency into how the AI is fetching and validating facts.
+- **Adaptive Architecture**: A fully responsive mobile experience that transforms the Legal Dossier into a Bottom Sheet and optimizes the 3D Graph into a low-power, non-interactive cinematic background on smaller viewports.
 
 ---
 

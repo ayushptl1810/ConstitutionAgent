@@ -98,11 +98,7 @@ export const useLexStore = create((set, get) => ({
             } else if (event.type === "result") {
               set((state) => ({
                 searchResult: event.payload,
-                executionTrace: [
-                  ...state.executionTrace,
-                  ...(event.payload.execution_trace || []),
-                  "Analysis Complete.",
-                ],
+                executionTrace: [...state.executionTrace, "Analysis Complete."],
                 isSearching: false,
               }));
             } else if (event.type === "error") {
