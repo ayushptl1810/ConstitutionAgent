@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     QDRANT_PORT: int = 6333
     QDRANT_ENDPOINT: str | None = None
     QDRANT_API_KEY: str | None = None
+    # Embedded (in-process) Qdrant: no server/account needed. Used when QDRANT_ENDPOINT is unset.
+    QDRANT_LOCAL_PATH: str | None = None
     QDRANT_DOCKER_IMAGE: str = "qdrant/qdrant"
     QDRANT_CONTAINER_NAME: str = "fastapi_qdrant_instance"
     QDRANT_COLLECTION_NAME: str = "constitution_amendments"
@@ -30,8 +32,8 @@ class Settings(BaseSettings):
     
     # Groq Settings
     GROQ_API_KEY: str | None = None
-    GROQ_MODEL: str = "qwen/qwen3-32b"
-    GROQ_FAST_MODEL: str = "llama-3.1-8b-instant"
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
+    GROQ_FAST_MODEL: str = "openai/gpt-oss-20b"
 
     _env_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env")
     model_config = SettingsConfigDict(env_file=_env_path, env_file_encoding="utf-8", extra="ignore")

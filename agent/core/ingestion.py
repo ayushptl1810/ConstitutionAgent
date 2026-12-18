@@ -2,17 +2,17 @@ import os
 import json
 import glob
 from dataclasses import asdict
-from qdrant_client import QdrantClient
 from qdrant_client.http import models
+from services.qdrant import get_qdrant_client
 from core.chunking import HybridChunker
 from utils.config import settings
 
 class IngestionService:
     def __init__(self):
         print("Initializing Ingestion Service...")
-        self.client = QdrantClient(host=settings.QDRANT_HOST, port=settings.QDRANT_PORT)
+        self.client = get_qdrant_client()
         self.chunker = HybridChunker()
-        self.collection_name = "constitution_amendments"
+        self.collection_name = settings.QDRANT_COLLECTION_NAME
         
     def ensure_collection(self):
         if self.client.collection_exists(self.collection_name):

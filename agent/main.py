@@ -17,8 +17,8 @@ print("🚀 Nexus Lex Backend: Initializing...")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup: Ensure containers are running
-    if settings.QDRANT_ENDPOINT:
-        print("📍 [STARTUP] Cloud Qdrant target detected.")
+    if settings.QDRANT_ENDPOINT or settings.QDRANT_LOCAL_PATH:
+        print("📍 [STARTUP] Cloud/embedded Qdrant target detected.")
     else:
         print("⚠️ [STARTUP] No Qdrant endpoint found. Attempting local Docker lifecycle...")
         start_qdrant_docker()
@@ -230,6 +230,21 @@ def get_graph_exploration(limit: int = 1000):
         return result_data
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Neo4j Error: {str(e)}")
+
+@app.get("/health")
+def health():
+    """Uncached liveness check that really touches Neo4j and Qdrant (also keeps free tiers awake)."""
+    try:
+        driver = get_neo4j_driver()
+        try:
+            with driver.session(database=settings.NEO4J_DATABASE) as session:
+                session.run("RETURN 1").consume()
+        finally:
+            driver.close()
+        get_qdrant_client().get_collection(settings.QDRANT_COLLECTION_NAME)
+        return {"neo4j": "ok", "qdrant": "ok"}
+    except Exception as e:
+        raise HTTPException(status_code=503, detail=str(e))
 
 @app.get("/stats")
 def get_stats():

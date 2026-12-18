@@ -11,3 +11,4 @@ langchain-core
 groq
 pytest
 pytest-asyncio
+certifi

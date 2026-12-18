@@ -32,8 +32,8 @@ def is_container_exists(container_name: str) -> bool:
 
 def start_qdrant_docker():
     """Starts the Qdrant docker container as a subprocess."""
-    if settings.QDRANT_ENDPOINT:
-        print("📍 Cloud Qdrant endpoint detected. Skipping local Docker lifecycle.")
+    if settings.QDRANT_ENDPOINT or settings.QDRANT_LOCAL_PATH:
+        print("📍 Cloud/embedded Qdrant detected. Skipping local Docker lifecycle.")
         return
 
     container_name = settings.QDRANT_CONTAINER_NAME
@@ -78,7 +78,7 @@ def start_qdrant_docker():
 
 def stop_qdrant_docker():
     """Stops the Qdrant docker container."""
-    if settings.QDRANT_ENDPOINT:
+    if settings.QDRANT_ENDPOINT or settings.QDRANT_LOCAL_PATH:
         return
     container_name = settings.QDRANT_CONTAINER_NAME
     try:
@@ -87,8 +87,19 @@ def stop_qdrant_docker():
     except subprocess.CalledProcessError as e:
         print(f"Error stopping container: {e}")
 
+_local_client: QdrantClient | None = None
+
 def get_qdrant_client() -> QdrantClient:
     """Returns a Qdrant client instance."""
+    global _local_client
+    if not settings.QDRANT_ENDPOINT and settings.QDRANT_LOCAL_PATH:
+        # Embedded mode locks the folder, so share one client per process.
+        if _local_client is None:
+            path = settings.QDRANT_LOCAL_PATH
+            if not os.path.isabs(path):
+                path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), path)
+            _local_client = QdrantClient(path=path)
+        return _local_client
     if settings.QDRANT_ENDPOINT:
         return QdrantClient(url=settings.QDRANT_ENDPOINT, api_key=settings.QDRANT_API_KEY)
     return QdrantClient(host=settings.QDRANT_HOST, port=settings.QDRANT_PORT)

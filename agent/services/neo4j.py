@@ -1,7 +1,8 @@
 import os
 import subprocess
 import time
-from neo4j import GraphDatabase, Driver
+import certifi
+from neo4j import GraphDatabase, Driver, TrustCustomCAs
 from utils.config import settings
 
 def is_container_running(container_name: str) -> bool:
@@ -95,4 +96,11 @@ def get_neo4j_driver() -> Driver:
     """Returns a Neo4j driver instance."""
     uri = settings.NEO4J_URI if settings.NEO4J_URI else f"bolt://{settings.NEO4J_HOST}:{settings.NEO4J_BOLT_PORT}"
     auth = (settings.NEO4J_USERNAME, settings.NEO4J_PASSWORD)
+    for secure, plain in (("neo4j+s://", "neo4j://"), ("bolt+s://", "bolt://")):
+        if uri.startswith(secure):
+            # Verify against certifi's CA bundle: some OS trust stores lack the SSL.com root Aura uses.
+            return GraphDatabase.driver(
+                plain + uri[len(secure):], auth=auth,
+                encrypted=True, trusted_certificates=TrustCustomCAs(certifi.where()),
+            )
     return GraphDatabase.driver(uri, auth=auth)
