@@ -6,7 +6,7 @@ class GraphPlannerService:
     def __init__(self):
         if not settings.GROQ_API_KEY:
             raise ValueError("GROQ_API_KEY is not set.")
-        self.client = Groq(api_key=settings.GROQ_API_KEY)
+        self.client = Groq(api_key=settings.GROQ_API_KEY, max_retries=5)
         self.model = getattr(settings, 'GROQ_FAST_MODEL', settings.GROQ_MODEL)
 
     def _get_json_response(self, prompt: str) -> dict:

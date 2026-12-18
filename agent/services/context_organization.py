@@ -2,13 +2,15 @@ from groq import Groq
 from utils.config import settings
 import json
 
+MAX_GRAPH_EDGES = 25
+
 class ContextOrganizationService:
     def __init__(self):
         self.provider = "groq"
         
         if settings.GROQ_API_KEY:
             self.provider = "groq"
-            self.client = Groq(api_key=settings.GROQ_API_KEY)
+            self.client = Groq(api_key=settings.GROQ_API_KEY, max_retries=5)
             self.model_name = settings.GROQ_MODEL
             print(f"ContextOrganizationService initialized with Groq model: {self.model_name}")
         else:
@@ -121,14 +123,27 @@ class ContextOrganizationService:
             ref = f"Article {article} (Amd {meta.get('amendment_number', 'Original')}, Year {year}){status_flag}"
             formatted_chunks.append({
                 "source": ref,
-                "content": c.get("text", "")[:2000] # Cap text length
+                "content": c.get("text", "")[:1500] # Cap text length
             })
 
         # 3. Format Graph Data
         # We pass it raw but ensure it's clean
-        clean_graph = []
-        if graph_data:
-            clean_graph = graph_data
+        # Groq's free tier allows ~8k tokens/min, so dedupe near-identical edges and cap the rest.
+        clean_graph, seen = [], set()
+        for edge in graph_data or []:
+            edge = {k: (v[:200] if isinstance(v, str) else v) for k, v in edge.items()}
+            key = (
+                edge.get("amendment"),
+                edge.get("relationship") or edge.get("effect") or edge.get("change_type"),
+                str(edge.get("target_id") or edge.get("via_article") or edge.get("related_article")),
+                (edge.get("details") or edge.get("modification") or edge.get("change_details") or "")[:60],
+            )
+            if key in seen:
+                continue
+            seen.add(key)
+            clean_graph.append(edge)
+            if len(clean_graph) >= MAX_GRAPH_EDGES:
+                break
 
         return {
             "organized_chunks": formatted_chunks,

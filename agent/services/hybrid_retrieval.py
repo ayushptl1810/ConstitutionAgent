@@ -14,7 +14,7 @@ class HybridRetrievalService:
              print(f"Warning: Reranker model BAAI/bge-reranker-base failed ({e}). Falling back to 'cross-encoder/ms-marco-MiniLM-L-6-v2'")
              self.reranker = CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2', max_length=512)
              
-        self.client = Groq(api_key=settings.GROQ_API_KEY)
+        self.client = Groq(api_key=settings.GROQ_API_KEY, max_retries=5)
         self.model_name = settings.GROQ_MODEL or "llama-3.3-70b-versatile"
 
     def coordinate_retrieval(self, query: str, graph_results: list, sample_chunks: list) -> dict:

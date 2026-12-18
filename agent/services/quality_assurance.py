@@ -6,14 +6,14 @@ class QualityAssuranceService:
     def __init__(self):
         if not settings.GROQ_API_KEY:
             raise ValueError("GROQ_API_KEY is not set.")
-        self.client = Groq(api_key=settings.GROQ_API_KEY)
+        self.client = Groq(api_key=settings.GROQ_API_KEY, max_retries=5)
         self.model = settings.GROQ_MODEL or "llama-3.3-70b-versatile"
 
     def validate_answer(self, query: str, answer_json: dict, graph_entities: list, context_data: dict = None) -> dict:
         # Convert inputs to strings for prompt
-        answer_str = json.dumps(answer_json, indent=2)
-        graph_str = json.dumps(graph_entities[:20], indent=2) # Limit context
-        context_str = json.dumps(context_data, indent=2) if context_data else "{}"
+        answer_str = json.dumps(answer_json, separators=(',', ':'))
+        graph_str = json.dumps(graph_entities[:10], separators=(',', ':')) # Limit context
+        context_str = json.dumps(context_data, separators=(',', ':')) if context_data else "{}"
         
         prompt = f"""
 You are a quality assurance agent for constitutional answers. Validate completeness and accuracy.

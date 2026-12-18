@@ -6,7 +6,7 @@ class LegalReasonerService:
     def __init__(self):
         if not settings.GROQ_API_KEY:
             raise ValueError("GROQ_API_KEY is not set.")
-        self.client = Groq(api_key=settings.GROQ_API_KEY)
+        self.client = Groq(api_key=settings.GROQ_API_KEY, max_retries=5)
         self.model = settings.GROQ_MODEL or "llama-3.3-70b-versatile"
 
     def _get_json_response(self, prompt: str) -> dict:
@@ -61,7 +61,7 @@ class LegalReasonerService:
 
     def generate_answer(self, query: str, context_json: dict) -> dict:
         # Convert context structure to string for prompt
-        context_str = json.dumps(context_json, indent=2)
+        context_str = json.dumps(context_json, separators=(',', ':'))
         
         if "graph_data" in context_json:
             print(f"DEBUG: Graph Data in Reasoner: {json.dumps(context_json['graph_data'], indent=2)}")
