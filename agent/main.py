@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse, JSONResponse
 import json
 import asyncio
 from pydantic import BaseModel
@@ -69,8 +69,7 @@ def read_root():
 def health_check():
     health_status = {"status": "healthy", "qdrant": "unknown", "neo4j": "unknown"}
     try:
-        client = get_qdrant_client()
-        collections = client.get_collections()
+        get_qdrant_client().get_collection(settings.QDRANT_COLLECTION_NAME)
         health_status["qdrant"] = "connected"
     except Exception as e:
         health_status["qdrant"] = str(e)
@@ -78,13 +77,19 @@ def health_check():
         
     try:
         driver = get_neo4j_driver()
-        with driver.session() as session:
-            session.run("RETURN 1")
+        try:
+            with driver.session(database=settings.NEO4J_DATABASE) as session:
+                session.run("RETURN 1").consume()
+        finally:
+            driver.close()
         health_status["neo4j"] = "connected"
     except Exception as e:
         health_status["neo4j"] = str(e)
         health_status["status"] = "unhealthy"
-        
+
+    if health_status["status"] != "healthy":
+        # 503 so uptime pings / the keep-alive Action actually fail when a DB is down
+        return JSONResponse(status_code=503, content=health_status)
     return health_status
 
 @app.post("/cache/clear")
@@ -230,21 +235,6 @@ def get_graph_exploration(limit: int = 1000):
         return result_data
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Neo4j Error: {str(e)}")
-
-@app.get("/health")
-def health():
-    """Uncached liveness check that really touches Neo4j and Qdrant (also keeps free tiers awake)."""
-    try:
-        driver = get_neo4j_driver()
-        try:
-            with driver.session(database=settings.NEO4J_DATABASE) as session:
-                session.run("RETURN 1").consume()
-        finally:
-            driver.close()
-        get_qdrant_client().get_collection(settings.QDRANT_COLLECTION_NAME)
-        return {"neo4j": "ok", "qdrant": "ok"}
-    except Exception as e:
-        raise HTTPException(status_code=503, detail=str(e))
 
 @app.get("/stats")
 def get_stats():
